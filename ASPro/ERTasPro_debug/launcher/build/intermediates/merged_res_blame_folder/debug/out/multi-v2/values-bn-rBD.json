@@ -1,0 +1,19 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.DefaultCompany.unityPkgTestPro.launcher-mergeDebugResources-95:/values-bn-rBD/values-bn-rBD.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\daisy\\.gradle\\caches\\8.11.1\\transforms\\b800419251b53e1284a621442fc22b90\\transformed\\jetified-bigo-ads-5.6.2\\res\\values-bn-rBD\\values-bn-rBD.xml",
+                    "from": {
+                        "startLines": "2,3,4,5",
+                        "startColumns": "4,4,4,4",
+                        "startOffsets": "55,127,181,234",
+                        "endColumns": "71,53,52,63",
+                        "endOffsets": "122,176,229,293"
+                    }
+                }
+            ]
+        }
+    ]
+}

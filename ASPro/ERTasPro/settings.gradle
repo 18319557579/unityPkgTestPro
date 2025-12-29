@@ -1,0 +1,34 @@
+pluginManagement {
+    repositories {
+        
+        gradlePluginPortal()
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+        maven { url 'https://artifacts.applovin.com/android' }
+    }
+}
+
+include ':launcher', ':unityLibrary'
+
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.PREFER_SETTINGS)
+    repositories {
+        
+        google()
+        mavenCentral()
+        flatDir {
+            dirs "${project(':unityLibrary').projectDir}/libs"
+        }
+
+        maven { url "https://android-sdk.is.com" }
+        maven { url "https://dl-maven-android.mintegral.com/repository/mbridge_android_sdk_oversea" }
+        maven { url "https://artifact.bytedance.com/repository/pangle" }
+
+        maven { url "https://artifactory.bidmachine.io/bidmachine" }
+        maven { url "https://maven.ogury.co" }
+        maven { url "https://cboost.jfrog.io/artifactory/chartboost-ads/" }
+
+    }
+}

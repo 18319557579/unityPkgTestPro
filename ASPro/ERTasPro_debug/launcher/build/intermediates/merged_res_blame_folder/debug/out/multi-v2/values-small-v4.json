@@ -1,0 +1,19 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.DefaultCompany.unityPkgTestPro.launcher-mergeDebugResources-95:/values-small-v4/values-small-v4.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\daisy\\.gradle\\caches\\8.11.1\\transforms\\794aa53b664b6ba9fa2a7de101fa530d\\transformed\\material-1.12.0\\res\\values-small-v4\\values-small-v4.xml",
+                    "from": {
+                        "startLines": "2,3,4,5",
+                        "startColumns": "4,4,4,4",
+                        "startOffsets": "55,128,198,270",
+                        "endColumns": "72,69,71,69",
+                        "endOffsets": "123,193,265,335"
+                    }
+                }
+            ]
+        }
+    ]
+}

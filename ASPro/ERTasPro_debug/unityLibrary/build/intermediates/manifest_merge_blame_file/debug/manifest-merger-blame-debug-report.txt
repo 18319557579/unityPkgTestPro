@@ -1,0 +1,132 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    xmlns:tools="http://schemas.android.com/tools"
+4    package="com.unity3d.player" >
+5
+6    <uses-sdk android:minSdkVersion="24" />
+7
+8    <uses-feature android:glEsVersion="0x00030000" />
+8-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:3:3-52
+8-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:3:17-49
+9    <uses-feature
+9-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:4:3-91
+10        android:name="android.hardware.vulkan.version"
+10-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:4:17-63
+11        android:required="false" />
+11-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:4:64-88
+12    <uses-feature
+12-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:5:3-88
+13        android:name="android.hardware.touchscreen"
+13-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:5:17-60
+14        android:required="false" />
+14-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:5:61-85
+15    <uses-feature
+15-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:6:3-99
+16        android:name="android.hardware.touchscreen.multitouch"
+16-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:6:17-71
+17        android:required="false" />
+17-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:6:72-96
+18    <uses-feature
+18-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:7:3-108
+19        android:name="android.hardware.touchscreen.multitouch.distinct"
+19-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:7:17-80
+20        android:required="false" />
+20-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:7:81-105
+21
+22    <application
+22-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:8:3-27:17
+23        android:name="com.andNative.App"
+23-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:8:16-48
+24        android:enableOnBackInvokedCallback="true"
+24-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:8:49-91
+25        android:extractNativeLibs="true" >
+25-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:8:92-124
+26        <meta-data
+26-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:9:5-69
+27            android:name="unity.splash-mode"
+27-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:9:16-48
+28            android:value="0" />
+28-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:9:49-66
+29        <meta-data
+29-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:10:5-74
+30            android:name="unity.splash-enable"
+30-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:10:16-50
+31            android:value="True" />
+31-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:10:51-71
+32        <meta-data
+32-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:11:5-78
+33            android:name="unity.launch-fullscreen"
+33-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:11:16-54
+34            android:value="True" />
+34-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:11:55-75
+35        <meta-data
+35-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:12:5-84
+36            android:name="unity.render-outside-safearea"
+36-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:12:16-60
+37            android:value="True" />
+37-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:12:61-81
+38        <meta-data
+38-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:13:5-81
+39            android:name="notch.config"
+39-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:13:16-43
+40            android:value="portrait|landscape" />
+40-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:13:44-78
+41        <meta-data
+41-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:14:5-84
+42            android:name="unity.auto-report-fully-drawn"
+42-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:14:16-60
+43            android:value="true" />
+43-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:14:61-81
+44
+45        <activity
+45-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:15:5-22:16
+46            android:name="com.andNative.MainActivity"
+46-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:15:15-56
+47            android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale|layoutDirection|density"
+47-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:15:168-349
+48            android:exported="true"
+48-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:15:421-444
+49            android:hardwareAccelerated="false"
+49-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:15:385-420
+50            android:launchMode="singleTask"
+50-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:15:136-167
+51            android:resizeableActivity="false"
+51-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:15:350-384
+52            android:screenOrientation="fullUser"
+52-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:15:99-135
+53            android:theme="@style/UnityThemeSelector" >
+53-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:15:57-98
+54            <intent-filter>
+54-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:16:7-19:23
+55                <category android:name="android.intent.category.LAUNCHER" />
+55-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:17:9-69
+55-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:17:19-66
+56
+57                <action android:name="android.intent.action.MAIN" />
+57-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:18:9-61
+57-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:18:17-58
+58            </intent-filter>
+59
+60            <meta-data
+60-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:20:7-82
+61                android:name="unityplayer.UnityActivity"
+61-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:20:18-58
+62                android:value="true" />
+62-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:20:59-79
+63            <meta-data
+63-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:21:7-70
+64                android:name="notch_support"
+64-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:21:18-46
+65                android:value="true" />
+65-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:21:47-67
+66        </activity>
+67
+68        <meta-data
+68-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:24:5-25:66
+69            android:name="com.google.android.gms.ads.APPLICATION_ID"
+69-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:24:16-72
+70            android:value="ca-app-pub-4475823481908562~9784499052" />
+70-->D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\src\main\AndroidManifest.xml:25:9-63
+71    </application>
+72
+73</manifest>

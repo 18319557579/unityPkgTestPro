@@ -1,0 +1,19 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.DefaultCompany.unityPkgTestPro.launcher-mergeDebugResources-95:/values-ja-rJP/values-ja-rJP.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\daisy\\.gradle\\caches\\8.11.1\\transforms\\bfb51746271d97be866a11bfd9fca154\\transformed\\jetified-mbridge_android_sdk-17.0.41\\res\\values-ja-rJP\\values-ja-rJP.xml",
+                    "from": {
+                        "startLines": "2,3",
+                        "startColumns": "4,4",
+                        "startOffsets": "55,116",
+                        "endColumns": "60,63",
+                        "endOffsets": "111,175"
+                    }
+                }
+            ]
+        }
+    ]
+}

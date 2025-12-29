@@ -1,0 +1,3790 @@
+# The proguard configuration file for the following section is D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\launcher\build\intermediates\default_proguard_files\global\proguard-android.txt-8.1.1
+# This is a configuration file for ProGuard.
+# http://proguard.sourceforge.net/index.html#manual/usage.html
+#
+# Starting with version 2.2 of the Android plugin for Gradle, this file is distributed together with
+# the plugin and unpacked at build-time. The files in $ANDROID_HOME are no longer maintained and
+# will be ignored by new version of the Android plugin for Gradle.
+
+# Optimization is turned off by default. Dex does not like code run
+# through the ProGuard optimize steps (and performs some
+# of these optimizations on its own).
+# Note that if you want to enable optimization, you cannot just
+# include optimization flags in your own project configuration file;
+# instead you will need to point to the
+# "proguard-android-optimize.txt" file instead of this one from your
+# project.properties file.
+-dontoptimize
+
+-dontusemixedcaseclassnames
+-dontskipnonpubliclibraryclasses
+-verbose
+
+# Preserve some attributes that may be required for reflection.
+-keepattributes AnnotationDefault,
+                EnclosingMethod,
+                InnerClasses,
+                RuntimeVisibleAnnotations,
+                RuntimeVisibleParameterAnnotations,
+                RuntimeVisibleTypeAnnotations,
+                Signature
+
+-keep public class com.google.vending.licensing.ILicensingService
+-keep public class com.android.vending.licensing.ILicensingService
+-keep public class com.google.android.vending.licensing.ILicensingService
+-dontnote com.android.vending.licensing.ILicensingService
+-dontnote com.google.vending.licensing.ILicensingService
+-dontnote com.google.android.vending.licensing.ILicensingService
+
+# For native methods, see http://proguard.sourceforge.net/manual/examples.html#native
+-keepclasseswithmembernames,includedescriptorclasses class * {
+    native <methods>;
+}
+
+# Keep setters in Views so that animations can still work.
+-keepclassmembers public class * extends android.view.View {
+    void set*(***);
+    *** get*();
+}
+
+# We want to keep methods in Activity that could be used in the XML attribute onClick.
+-keepclassmembers class * extends android.app.Activity {
+    public void *(android.view.View);
+}
+
+# For enumeration classes, see http://proguard.sourceforge.net/manual/examples.html#enumerations
+-keepclassmembers enum * {
+    public static **[] values();
+    public static ** valueOf(java.lang.String);
+}
+
+-keepclassmembers class * implements android.os.Parcelable {
+    public static final ** CREATOR;
+}
+
+# Preserve annotated Javascript interface methods.
+-keepclassmembers class * {
+    @android.webkit.JavascriptInterface <methods>;
+}
+
+# The support libraries contains references to newer platform versions.
+# Don't warn about those in case this app is linking against an older
+# platform version. We know about them, and they are safe.
+-dontnote android.support.**
+-dontnote androidx.**
+-dontwarn android.support.**
+-dontwarn androidx.**
+
+# This class is deprecated, but remains for backward compatibility.
+-dontwarn android.util.FloatMath
+
+# Understand the @Keep support annotation.
+-keep class android.support.annotation.Keep
+-keep class androidx.annotation.Keep
+
+-keep @android.support.annotation.Keep class * {*;}
+-keep @androidx.annotation.Keep class * {*;}
+
+-keepclasseswithmembers class * {
+    @android.support.annotation.Keep <methods>;
+}
+
+-keepclasseswithmembers class * {
+    @androidx.annotation.Keep <methods>;
+}
+
+-keepclasseswithmembers class * {
+    @android.support.annotation.Keep <fields>;
+}
+
+-keepclasseswithmembers class * {
+    @androidx.annotation.Keep <fields>;
+}
+
+-keepclasseswithmembers class * {
+    @android.support.annotation.Keep <init>(...);
+}
+
+-keepclasseswithmembers class * {
+    @androidx.annotation.Keep <init>(...);
+}
+
+# These classes are duplicated between android.jar and org.apache.http.legacy.jar.
+-dontnote org.apache.http.**
+-dontnote android.net.http.**
+
+# These classes are duplicated between android.jar and core-lambda-stubs.jar.
+-dontnote java.lang.invoke.**
+
+# End of content from D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\launcher\build\intermediates\default_proguard_files\global\proguard-android.txt-8.1.1
+# The proguard configuration file for the following section is D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\launcher\build\intermediates\aapt_proguard_file\debug\aapt_rules.txt
+-keep class androidx.core.app.CoreComponentFactory { <init>(); }
+-keep class androidx.profileinstaller.ProfileInstallReceiver { <init>(); }
+-keep class androidx.room.MultiInstanceInvalidationService { <init>(); }
+-keep class androidx.startup.InitializationProvider { <init>(); }
+-keep class androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy { <init>(); }
+-keep class androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy { <init>(); }
+-keep class androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy { <init>(); }
+-keep class androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy { <init>(); }
+-keep class androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver { <init>(); }
+-keep class androidx.work.impl.background.systemalarm.RescheduleReceiver { <init>(); }
+-keep class androidx.work.impl.background.systemalarm.SystemAlarmService { <init>(); }
+-keep class androidx.work.impl.background.systemjob.SystemJobService { <init>(); }
+-keep class androidx.work.impl.diagnostics.DiagnosticsReceiver { <init>(); }
+-keep class androidx.work.impl.foreground.SystemForegroundService { <init>(); }
+-keep class androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver { <init>(); }
+-keep class com.adjust.sdk.SystemLifecycleContentProvider { <init>(); }
+-keep class com.andNative.App { <init>(); }
+-keep class com.andNative.MainActivity { <init>(); }
+-keep class com.android.billingclient.api.ProxyBillingActivity { <init>(); }
+-keep class com.android.billingclient.api.ProxyBillingActivityV2 { <init>(); }
+-keep class com.applovin.adview.AppLovinFullscreenActivity { <init>(); }
+-keep class com.applovin.adview.AppLovinFullscreenImmersiveActivity { <init>(); }
+-keep class com.applovin.creative.MaxCreativeDebuggerActivity { <init>(); }
+-keep class com.applovin.creative.MaxCreativeDebuggerDisplayedAdActivity { <init>(); }
+-keep class com.applovin.impl.adview.activity.FullscreenAdService { <init>(); }
+-keep class com.applovin.mediation.MaxDebuggerActivity { <init>(); }
+-keep class com.applovin.mediation.MaxDebuggerAdUnitDetailActivity { <init>(); }
+-keep class com.applovin.mediation.MaxDebuggerAdUnitWaterfallsListActivity { <init>(); }
+-keep class com.applovin.mediation.MaxDebuggerAdUnitsListActivity { <init>(); }
+-keep class com.applovin.mediation.MaxDebuggerCmpNetworksListActivity { <init>(); }
+-keep class com.applovin.mediation.MaxDebuggerDetailActivity { <init>(); }
+-keep class com.applovin.mediation.MaxDebuggerMultiAdActivity { <init>(); }
+-keep class com.applovin.mediation.MaxDebuggerTcfConsentStatusesListActivity { <init>(); }
+-keep class com.applovin.mediation.MaxDebuggerTcfInfoListActivity { <init>(); }
+-keep class com.applovin.mediation.MaxDebuggerTcfStringActivity { <init>(); }
+-keep class com.applovin.mediation.MaxDebuggerTestLiveNetworkActivity { <init>(); }
+-keep class com.applovin.mediation.MaxDebuggerTestModeNetworkActivity { <init>(); }
+-keep class com.applovin.mediation.MaxDebuggerUnifiedFlowActivity { <init>(); }
+-keep class com.applovin.mediation.MaxDebuggerWaterfallSegmentsActivity { <init>(); }
+-keep class com.applovin.sdk.AppLovinInitProvider { <init>(); }
+-keep class com.applovin.sdk.AppLovinWebViewActivity { <init>(); }
+-keep class com.bytedance.sdk.openadsdk.activity.TTAdActivity { <init>(); }
+-keep class com.bytedance.sdk.openadsdk.activity.TTAppOpenAdActivity { <init>(); }
+-keep class com.bytedance.sdk.openadsdk.activity.TTAppOpenAdTransActivity { <init>(); }
+-keep class com.bytedance.sdk.openadsdk.activity.TTCeilingLandingPageActivity { <init>(); }
+-keep class com.bytedance.sdk.openadsdk.activity.TTDelegateActivity { <init>(); }
+-keep class com.bytedance.sdk.openadsdk.activity.TTFullScreenExpressVideoActivity { <init>(); }
+-keep class com.bytedance.sdk.openadsdk.activity.TTFullScreenVideoActivity { <init>(); }
+-keep class com.bytedance.sdk.openadsdk.activity.TTInterstitialActivity { <init>(); }
+-keep class com.bytedance.sdk.openadsdk.activity.TTInterstitialExpressActivity { <init>(); }
+-keep class com.bytedance.sdk.openadsdk.activity.TTLandingPageActivity { <init>(); }
+-keep class com.bytedance.sdk.openadsdk.activity.TTPlayableLandingPageActivity { <init>(); }
+-keep class com.bytedance.sdk.openadsdk.activity.TTRewardExpressVideoActivity { <init>(); }
+-keep class com.bytedance.sdk.openadsdk.activity.TTRewardVideoActivity { <init>(); }
+-keep class com.bytedance.sdk.openadsdk.activity.TTVideoLandingPageLink2Activity { <init>(); }
+-keep class com.bytedance.sdk.openadsdk.activity.TTWebsiteActivity { <init>(); }
+-keep class com.bytedance.sdk.openadsdk.multipro.aidl.BinderPoolService { <init>(); }
+-keep class com.chartboost.sdk.internal.clickthrough.EmbeddedBrowserActivity { <init>(); }
+-keep class com.chartboost.sdk.internal.video.repository.exoplayer.VideoRepositoryDownloadService { <init>(); }
+-keep class com.chartboost.sdk.view.CBImpressionActivity { <init>(); }
+-keep class com.chartboost.sdk.view.FullscreenAdActivity { <init>(); }
+-keep class com.facebook.ads.AudienceNetworkActivity { <init>(); }
+-keep class com.facebook.ads.AudienceNetworkContentProvider { <init>(); }
+-keep class com.fielong.unitylibrary.MainActivity { <init>(); }
+-keep class com.fyber.inneractive.sdk.activities.FyberReportAdActivity { <init>(); }
+-keep class com.fyber.inneractive.sdk.activities.InneractiveFullscreenAdActivity { <init>(); }
+-keep class com.fyber.inneractive.sdk.activities.InneractiveInternalBrowserActivity { <init>(); }
+-keep class com.fyber.inneractive.sdk.activities.InneractiveRichMediaVideoPlayerActivityCore { <init>(); }
+-keep class com.fyber.inneractive.sdk.activities.InternalStoreWebpageActivity { <init>(); }
+-keep class com.google.android.datatransport.runtime.backends.TransportBackendDiscovery { <init>(); }
+-keep class com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver { <init>(); }
+-keep class com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService { <init>(); }
+-keep class com.google.android.gms.ads.AdActivity { <init>(); }
+-keep class com.google.android.gms.ads.AdService { <init>(); }
+-keep class com.google.android.gms.ads.MobileAdsInitProvider { <init>(); }
+-keep class com.google.android.gms.ads.NotificationHandlerActivity { <init>(); }
+-keep class com.google.android.gms.ads.OutOfContextTestingActivity { <init>(); }
+-keep class com.google.android.gms.auth.api.signin.RevocationBoundService { <init>(); }
+-keep class com.google.android.gms.auth.api.signin.internal.SignInHubActivity { <init>(); }
+-keep class com.google.android.gms.common.api.GoogleApiActivity { <init>(); }
+-keep class com.google.android.gms.measurement.AppMeasurementJobService { <init>(); }
+-keep class com.google.android.gms.measurement.AppMeasurementReceiver { <init>(); }
+-keep class com.google.android.gms.measurement.AppMeasurementService { <init>(); }
+-keep class com.google.firebase.components.ComponentDiscoveryService { <init>(); }
+-keep class com.google.firebase.iid.FirebaseInstanceIdReceiver { <init>(); }
+-keep class com.google.firebase.messaging.FirebaseMessagingService { <init>(); }
+-keep class com.google.firebase.provider.FirebaseInitProvider { <init>(); }
+-keep class com.ironsource.lifecycle.IronsourceLifecycleProvider { <init>(); }
+-keep class com.ironsource.lifecycle.LevelPlayActivityLifecycleProvider { <init>(); }
+-keep class com.ironsource.mediationsdk.testSuite.TestSuiteActivity { <init>(); }
+-keep class com.ironsource.sdk.controller.ControllerActivity { <init>(); }
+-keep class com.ironsource.sdk.controller.InterstitialActivity { <init>(); }
+-keep class com.ironsource.sdk.controller.OpenUrlActivity { <init>(); }
+-keep class com.mbridge.msdk.activity.MBCommonActivity { <init>(); }
+-keep class com.mbridge.msdk.config.activity.MBRewardVideoActivity { <init>(); }
+-keep class com.mbridge.msdk.config.component.status.MBComponentLifecycleProvider { <init>(); }
+-keep class com.mbridge.msdk.foundation.same.broadcast.NetWorkChangeReceiver { <init>(); }
+-keep class com.mbridge.msdk.out.LoadingActivity { <init>(); }
+-keep class com.mbridge.msdk.reward.player.MBRewardVideoActivity { <init>(); }
+-keep class com.moloco.sdk.xenoss.sdkdevkit.android.adrenderer.internal.mraid.MraidActivity { <init>(); }
+-keep class com.moloco.sdk.xenoss.sdkdevkit.android.adrenderer.internal.staticrenderer.StaticAdActivity { <init>(); }
+-keep class com.moloco.sdk.xenoss.sdkdevkit.android.adrenderer.internal.templates.renderer.fullscreen.FullscreenWebviewActivity { <init>(); }
+-keep class com.moloco.sdk.xenoss.sdkdevkit.android.adrenderer.internal.vast.VastActivity { <init>(); }
+-keep class com.ogury.ad.interstitial.ui.InterstitialActivity { <init>(); }
+-keep class com.ogury.ad.interstitial.ui.InterstitialAndroid8RotableActivity { <init>(); }
+-keep class com.ogury.ad.interstitial.ui.InterstitialAndroid8TransparentActivity { <init>(); }
+-keep class com.ogury.core.internal.LogEnablerReceiver { <init>(); }
+-keep class com.unity3d.ads.adplayer.FullScreenWebViewDisplay { <init>(); }
+-keep class com.unity3d.ironsourceads.internal.services.InlineStoreActivity { <init>(); }
+-keep class com.unity3d.services.ads.adunit.AdUnitActivity { <init>(); }
+-keep class com.unity3d.services.ads.adunit.AdUnitSoftwareActivity { <init>(); }
+-keep class com.unity3d.services.ads.adunit.AdUnitTransparentActivity { <init>(); }
+-keep class com.unity3d.services.ads.adunit.AdUnitTransparentSoftwareActivity { <init>(); }
+-keep class com.vungle.ads.VungleProvider { <init>(); }
+-keep class com.vungle.ads.internal.ui.VungleActivity { <init>(); }
+-keep class io.bidmachine.BidMachineInitProvider { <init>(); }
+-keep class io.bidmachine.iab.mraid.MraidActivity { <init>(); }
+-keep class io.bidmachine.iab.vast.activity.VastActivity { <init>(); }
+-keep class io.bidmachine.nativead.view.VideoPlayerActivity { <init>(); }
+-keep class io.bidmachine.rendering.ad.fullscreen.FullScreenActivity { <init>(); }
+-keep class io.bidmachine.rendering.ad.view.ExpandActivity { <init>(); }
+-keep class sg.bigo.ads.ad.splash.AdSplashActivity { <init>(); }
+-keep class sg.bigo.ads.ad.splash.LandscapeAdSplashActivity { <init>(); }
+-keep class sg.bigo.ads.api.AdActivity { <init>(); }
+-keep class sg.bigo.ads.api.CompanionAdActivity { <init>(); }
+-keep class sg.bigo.ads.api.LandingStyleableActivity { <init>(); }
+-keep class sg.bigo.ads.api.LandscapeAdActivity { <init>(); }
+-keep class sg.bigo.ads.api.LandscapeCompanionAdActivity { <init>(); }
+-keep class sg.bigo.ads.api.PopupAdActivity { <init>(); }
+-keep class sg.bigo.ads.controller.form.AdFormActivity { <init>(); }
+-keep class sg.bigo.ads.controller.provider.BigoAdsProvider { <init>(); }
+-keep class sg.bigo.ads.core.mraid.MraidVideoActivity { <init>(); }
+-keep class android.widget.Space { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.app.AlertController$RecycleListView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.view.menu.ActionMenuItemView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.view.menu.ExpandedMenuView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.view.menu.ListMenuItemView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.ActionBarContainer { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.ActionBarContextView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.ActionBarOverlayLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.ActionMenuView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.ActivityChooserView$InnerLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.AlertDialogLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.ButtonBarLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.ContentFrameLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.DialogTitle { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.FitWindowsFrameLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.FitWindowsLinearLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.SearchView$SearchAutoComplete { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.SwitchCompat { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.Toolbar { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.ViewStubCompat { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.browser.browseractions.BrowserActionsFallbackMenuView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.constraintlayout.helper.widget.Flow { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.constraintlayout.widget.ConstraintLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.coordinatorlayout.widget.CoordinatorLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.core.widget.NestedScrollView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.fragment.app.FragmentContainerView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.media3.ui.AspectRatioFrameLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.media3.ui.SubtitleView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.media3.ui.TrackSelectionView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.preference.UnPressableLinearLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.preference.internal.PreferenceImageView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.recyclerview.widget.RecyclerView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.andNative.unityaar.webH5.web_manager.marquee_text.MarqueeTextViewThree { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.applovin.impl.mediation.debugger.ui.testmode.AdControlButton { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.fyber.inneractive.sdk.ui.IAsmoothProgressBar { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.google.android.exoplayer2.ui.AspectRatioFrameLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.google.android.exoplayer2.ui.SubtitleView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.google.android.material.appbar.MaterialToolbar { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.google.android.material.button.MaterialButton { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.google.android.material.button.MaterialButtonToggleGroup { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.google.android.material.chip.Chip { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.google.android.material.datepicker.MaterialCalendarGridView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.google.android.material.internal.BaselineLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.google.android.material.internal.CheckableImageButton { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.google.android.material.internal.ClippableRoundedCornerLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.google.android.material.internal.NavigationMenuItemView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.google.android.material.internal.NavigationMenuView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.google.android.material.internal.TouchObserverFrameLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.google.android.material.snackbar.Snackbar$SnackbarLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.google.android.material.snackbar.SnackbarContentLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.google.android.material.textfield.TextInputEditText { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.google.android.material.textfield.TextInputLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.google.android.material.timepicker.ChipTextInputComboView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.google.android.material.timepicker.ClockFaceView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.google.android.material.timepicker.ClockHandView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.google.android.material.timepicker.TimePickerView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.mbridge.msdk.dycreator.baseview.cusview.MBRotationView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.mbridge.msdk.dycreator.baseview.cusview.MBridgeBaitClickView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.mbridge.msdk.dycreator.baseview.cusview.MBridgeDyImageView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.mbridge.msdk.dycreator.baseview.cusview.MBridgeFramLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.mbridge.msdk.dycreator.baseview.cusview.MBridgeImageView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.mbridge.msdk.dycreator.baseview.cusview.MBridgeSegmentsProgressBar { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.mbridge.msdk.dycreator.baseview.cusview.MBridgeTextView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.mbridge.msdk.dycreator.baseview.cusview.SoundImageView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.mbridge.msdk.dycreator.baseview.rewardpopview.MBAcquireRewardPopView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.mbridge.msdk.mbsignalcommon.windvane.WindVaneWebView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.mbridge.msdk.nativex.view.WindVaneWebViewForNV { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.mbridge.msdk.nativex.view.mbfullview.StarLevelLayoutView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.mbridge.msdk.playercommon.PlayerView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.mbridge.msdk.splash.view.nativeview.MBNoRecycledCrashImageView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.mbridge.msdk.splash.view.nativeview.MBSplashClickView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.mbridge.msdk.video.bt.module.MBTempContainer { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.mbridge.msdk.video.bt.module.MBridgeBTContainer { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.mbridge.msdk.video.dynview.ordercamp.AblGridView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.mbridge.msdk.video.dynview.widget.MBridgeLevelLayoutView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.mbridge.msdk.video.dynview.widget.MBridgeRelativeLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.mbridge.msdk.video.dynview.widget.ObservableScrollView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.mbridge.msdk.video.module.MBridgeContainerView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.mbridge.msdk.video.module.MBridgeVideoView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.mbridge.msdk.videocommon.view.MyImageView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.mbridge.msdk.videocommon.view.RoundImageView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.mbridge.msdk.videocommon.view.StarLevelView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.mbridge.msdk.widget.FeedBackButton { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class io.bidmachine.media3.ui.AspectRatioFrameLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class io.bidmachine.media3.ui.SubtitleView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class io.bidmachine.media3.ui.TrackSelectionView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class sg.bigo.ads.ad.interstitial.AdCountDownButton { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class sg.bigo.ads.ad.interstitial.CustomTouchImageView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class sg.bigo.ads.ad.interstitial.MaximumHeightMediaView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class sg.bigo.ads.ad.interstitial.multi_img.view.IconListView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class sg.bigo.ads.api.AdOptionsView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class sg.bigo.ads.api.MediaView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class sg.bigo.ads.api.NativeAdView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class sg.bigo.ads.common.view.AdImageView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class sg.bigo.ads.common.view.AutoNextLineLinearLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class sg.bigo.ads.common.view.FixContentFrameLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class sg.bigo.ads.common.view.HeightScrollView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class sg.bigo.ads.common.view.Indicator { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class sg.bigo.ads.common.view.MixtureTextView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class sg.bigo.ads.common.view.PrivacyCheckBox { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class sg.bigo.ads.common.view.RealtimeBlurLinearLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class sg.bigo.ads.common.view.RoundedFrameLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class sg.bigo.ads.common.view.RoundedImageView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class sg.bigo.ads.common.view.VerticalTextView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class sg.bigo.ads.common.view.ViewFlow { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class sg.bigo.ads.common.view.WrapContentViewFlow { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class sg.bigo.ads.common.view.YandexWarningTextView { <init>(android.content.Context, android.util.AttributeSet); }
+
+
+# End of content from D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\launcher\build\intermediates\aapt_proguard_file\debug\aapt_rules.txt
+# The proguard configuration file for the following section is D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\build\intermediates\consumer_proguard_dir\debug\lib0\proguard.txt
+-keep class bitter.jnibridge.* { *; }
+-keep class com.unity3d.player.* { *; }
+-keep interface com.unity3d.player.IUnityPlayerLifecycleEvents { *; }
+-keep class org.fmod.* { *; }
+-keep class com.google.androidgamesdk.ChoreographerCallback { *; }
+-keep class com.google.androidgamesdk.SwappyDisplayManager { *; }
+-ignorewarnings
+
+# don't warn if playcore plugin wasn't added to project
+-dontwarn com.google.android.play.core.assetpacks.AssetPackLocation
+-dontwarn com.google.android.play.core.assetpacks.AssetPackManager
+-dontwarn com.google.android.play.core.assetpacks.AssetPackManagerFactory
+-dontwarn com.google.android.play.core.assetpacks.AssetPackState
+-dontwarn com.google.android.play.core.assetpacks.AssetPackStateUpdateListener
+-dontwarn com.google.android.play.core.assetpacks.AssetPackStates
+-dontwarn com.google.android.play.core.assetpacks.AssetPackException
+-dontwarn com.google.android.gms.tasks.OnCompleteListener
+-dontwarn com.google.android.gms.tasks.OnSuccessListener
+-dontwarn com.google.android.gms.tasks.RuntimeExecutionException
+-dontwarn com.google.android.gms.tasks.Task
+# End of content from D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\build\intermediates\consumer_proguard_dir\debug\lib0\proguard.txt
+# The proguard configuration file for the following section is D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\build\intermediates\consumer_proguard_dir\debug\lib1\proguard.txt
+
+# End of content from D:\unityPro\unityPkgTestPro\ASPro\ERTasPro_debug\unityLibrary\build\intermediates\consumer_proguard_dir\debug\lib1\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\792be3cb8962b5a3c856ecad5c453bb5\transformed\jetified-chartboost-adapter-9.10.2.0\proguard.txt
+# Add project specific ProGuard rules here.
+# By default, the flags in this file are appended to flags specified
+# in /Users/basil/Library/Android/sdk/tools/proguard/proguard-android.txt
+# You can edit the include path and order by changing the proguardFiles
+# directive in build.gradle.
+#
+# For more details, see
+#   http://developer.android.com/guide/developing/tools/proguard.html
+
+# Add any project specific keep options here:
+
+# If your project uses WebView with JS, uncomment the following
+# and specify the fully qualified class name to the JavaScript interface
+# class:
+#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
+#   public *;
+#}
+
+-keep class com.chartboost.** { *; }
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\792be3cb8962b5a3c856ecad5c453bb5\transformed\jetified-chartboost-adapter-9.10.2.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\794aa53b664b6ba9fa2a7de101fa530d\transformed\material-1.12.0\proguard.txt
+# Copyright (C) 2015 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# CoordinatorLayout resolves the behaviors of its child components with reflection.
+-keep public class * extends androidx.coordinatorlayout.widget.CoordinatorLayout$Behavior {
+    public <init>(android.content.Context, android.util.AttributeSet);
+    public <init>();
+}
+
+# Make sure we keep annotations for CoordinatorLayout's DefaultBehavior
+-keepattributes RuntimeVisible*Annotation*
+
+# Copyright (C) 2018 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# AppCompatViewInflater reads the viewInflaterClass theme attribute which then
+# reflectively instantiates MaterialComponentsViewInflater using the no-argument
+# constructor. We only need to keep this constructor and the class name if
+# AppCompatViewInflater is also being kept.
+-if class androidx.appcompat.app.AppCompatViewInflater
+-keep class com.google.android.material.theme.MaterialComponentsViewInflater {
+    <init>();
+}
+
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\794aa53b664b6ba9fa2a7de101fa530d\transformed\material-1.12.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\8377866b05dc235470d495219694953f\transformed\jetified-moloco-adapter-4.4.0.0\proguard.txt
+# Add project specific ProGuard rules here.
+# By default, the flags in this file are appended to flags specified
+# in /Users/basil/Library/Android/sdk/tools/proguard/proguard-android.txt
+# You can edit the include path and order by changing the proguardFiles
+# directive in build.gradle.
+#
+# For more details, see
+#   http://developer.android.com/guide/developing/tools/proguard.html
+
+# Add any project specific keep options here:
+
+# If your project uses WebView with JS, uncomment the following
+# and specify the fully qualified class name to the JavaScript interface
+# class:
+#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
+#   public *;
+#}
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\8377866b05dc235470d495219694953f\transformed\jetified-moloco-adapter-4.4.0.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\e1467426159fd8409654843e53212dba\transformed\jetified-moloco-sdk-4.4.0\proguard.txt
+##### Moloco START
+
+-keep class com.moloco.sdk.publisher.**{*;}
+-keep class com.moloco.sdk.internal.MolocoLogger {*;}
+-keep class com.moloco.sdk.internal.unity_bridge.* {*;}
+-keep interface com.moloco.sdk.internal.MolocoLogger$LoggerListener {*;}
+-keep class com.moloco.sdk.BuildConfig {*;}
+-keep class com.moloco.marvel**{*;}
+-keep class com.moloco.sdk.adapter.**{*;}
+
+
+## OKHTTP START
+# https://github.com/square/okhttp/pull/6792#issuecomment-1272616062
+# OkHttp platform used only on JVM and when Conscrypt and other security providers are available.
+-dontwarn okhttp3.internal.platform.**
+-dontwarn org.conscrypt.**
+-dontwarn org.bouncycastle.**
+-dontwarn org.openjsse.**
+## OKHTTP END
+
+## SERIALIZER START
+# Serializer for classes with named companion objects are retrieved using `getDeclaredClasses`.
+# If you have any, replace classes with those containing named companion objects.
+-keepattributes InnerClasses # Needed for `getDeclaredClasses`.
+
+-keepclassmembers class kotlinx.serialization.json.** {
+    *** Companion;
+}
+-keepclasseswithmembers class kotlinx.serialization.json.** {
+    kotlinx.serialization.KSerializer serializer(...);
+}
+
+-keep,includedescriptorclasses class com.moloco.**$$serializer { *; } # <-- change package name to your app's
+-keepclassmembers class com.moloco.** { # <-- change package name to your app's
+    *** Companion;
+}
+-keepclasseswithmembers class com.moloco.** { # <-- change package name to your app's
+    kotlinx.serialization.KSerializer serializer(...);
+}
+## SERIALIZER END
+
+## KOTLIN START
+# https://github.com/Kotlin/kotlinx.serialization/issues/42#issuecomment-349743544
+-keep class kotlin.reflect.** { *; }
+-dontwarn kotlin.reflect.**
+-keep class org.jetbrains.** { *; }
+## KOTLIN END
+
+## We include Applovin and Ironsource ILRD in our core SDK by using reflection, which may cause Proguard issue for a publisher not using any of the below SDKs
+-dontwarn com.applovin.communicator.**
+-dontwarn com.ironsource.mediationsdk.**
+
+##### Moloco END
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\e1467426159fd8409654843e53212dba\transformed\jetified-moloco-sdk-4.4.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\5e013ca5958dc018b8d05de5d4613638\transformed\preference-1.1.1\proguard.txt
+# Copyright (C) 2015 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# Preference objects are inflated via reflection
+-keep public class androidx.preference.Preference {
+    public <init>(android.content.Context, android.util.AttributeSet);
+}
+-keep public class * extends androidx.preference.Preference {
+    public <init>(android.content.Context, android.util.AttributeSet);
+}
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\5e013ca5958dc018b8d05de5d4613638\transformed\preference-1.1.1\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\fc97ea919e8658e3f4b87a792c757f7d\transformed\appcompat-1.7.0\proguard.txt
+# Copyright (C) 2018 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# Never inline methods, but allow shrinking and obfuscation.
+-keepclassmembernames,allowobfuscation,allowshrinking class androidx.appcompat.widget.AppCompatTextViewAutoSizeHelper$Impl* {
+  <methods>;
+}
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\fc97ea919e8658e3f4b87a792c757f7d\transformed\appcompat-1.7.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\6ff31f1a7e64b0f5bef73b19f419a0d8\transformed\jetified-unityads-adapter-4.16.5.0\proguard.txt
+# Add project specific ProGuard rules here.
+# By default, the flags in this file are appended to flags specified
+# in /Users/basil/Library/Android/sdk/tools/proguard/proguard-android.txt
+# You can edit the include path and order by changing the proguardFiles
+# directive in build.gradle.
+#
+# For more details, see
+#   http://developer.android.com/guide/developing/tools/proguard.html
+
+# Add any project specific keep options here:
+
+# If your project uses WebView with JS, uncomment the following
+# and specify the fully qualified class name to the JavaScript interface
+# class:
+#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
+#   public *;
+#}
+
+# Keep filenames and line numbers for stack traces
+-keepattributes SourceFile,LineNumberTable
+
+# Keep JavascriptInterface for WebView bridge
+-keepattributes JavascriptInterface
+
+# Sometimes keepattributes is not enough to keep annotations
+-keep class android.webkit.JavascriptInterface {
+   *;
+}
+
+# Keep all classes in Unity Ads package
+-keep class com.unity3d.ads.** {
+   *;
+}
+
+# Keep all classes in Unity Services package
+-keep class com.unity3d.services.** {
+   *;
+}
+
+-dontwarn com.google.ar.core.**
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\6ff31f1a7e64b0f5bef73b19f419a0d8\transformed\jetified-unityads-adapter-4.16.5.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\834f1ad3553fd8cf2558101cdd57554b\transformed\jetified-unity-ads-4.16.5\proguard.txt
+# Keep filenames and line numbers for stack traces
+-keepattributes SourceFile,LineNumberTable
+
+# Keep JavascriptInterface for WebView bridge
+-keepattributes JavascriptInterface
+
+# Sometimes keepattributes is not enough to keep annotations
+-keep class android.webkit.JavascriptInterface {
+   *;
+}
+
+# Keep all classes in Unity Ads package
+-keep class com.unity3d.ads.** {
+   *;
+}
+
+# Keep all classes in Unity Services package
+-keep class com.unity3d.services.** {
+   *;
+}
+
+-keep class com.google.android.gms.ads.initialization.** {
+        *;
+}
+
+-keep class com.google.android.gms.ads.MobileAds {
+        *;
+}
+
+-keep public class gatewayprotocol.v1.** {
+    *;
+}
+
+-keep public class com.google.protobuf.** {
+    *;
+ }
+
+ -keep public class com.android.billingclient.api.* {public *;}
+
+-dontwarn com.google.ads.mediation.admob.*
+-dontwarn com.google.android.gms.ads.**
+
+# Presence of Android Privacy Sandbox services is handled with runtime checks
+# Compile time ProGuard checks can lead to problems with developers (ABT-3131)
+-dontwarn android.adservices.**
+-dontwarn com.google.android.gms.appset.*
+-dontwarn com.google.android.gms.tasks.*
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\834f1ad3553fd8cf2558101cdd57554b\transformed\jetified-unity-ads-4.16.5\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\fa7f3e2cd7c03e52221961dd9fe17084\transformed\jetified-billing-ktx-7.1.1\proguard.txt
+# See https://discuss.gradle.org/t/meta-inf-version-duplicate-error-when-using-proguard/31380
+-dontwarn module-info
+
+-dontwarn java.lang.instrument.ClassFileTransformer
+-dontwarn sun.misc.SignalHandler
+-dontwarn java.lang.instrument.Instrumentation
+-dontwarn sun.misc.Signal
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\fa7f3e2cd7c03e52221961dd9fe17084\transformed\jetified-billing-ktx-7.1.1\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\ee43a25ab0f80bb83f44ade073ef7bb3\transformed\jetified-billing-7.1.1\proguard.txt
+# Keep the AIDL interface
+-keep class com.android.vending.billing.** { *; }
+-keep class com.google.android.apps.play.billingtestcompanion.aidl.** { *; }
+
+-dontwarn javax.annotation.**
+-dontwarn org.checkerframework.**
+-dontwarn com.google.android.apps.common.proguard.UsedByReflection
+
+-keepnames class com.android.billingclient.api.ProxyBillingActivity
+-keepnames class com.android.billingclient.api.ProxyBillingActivityV2
+
+# Avoids Proguard warning at build time due to Protobuf use of sun.misc.Unsafe
+# and libcore.io.Memory which are available at runtime.
+-dontwarn libcore.io.Memory
+-dontwarn sun.misc.Unsafe
+
+
+# For Phenotype
+# An unused P/H transitive dependency: com.google.android.libraries.phenotype.registration.PhenotypeResourceReader is stripped out from all Granular normal deps and "can't find reference..." DepsVersionCompat test warning
+# is suppressed by ProGuard -dontwarn config.
+-dontwarn com.google.android.libraries.phenotype.registration.PhenotypeResourceReader
+-dontwarn com.google.android.apps.common.proguard.SideEffectFree
+
+# Uses reflection to determine if these classes are present and has a graceful
+# fallback if they aren't. The test failure it fixes appears to be caused by flogger.
+-dontwarn dalvik.system.VMStack
+-dontwarn com.google.common.flogger.backend.google.GooglePlatform
+-dontwarn com.google.common.flogger.backend.system.DefaultPlatform
+# We keep all fields for every generated proto file as the runtime uses
+# reflection over them that ProGuard cannot detect. Without this keep
+# rule, fields may be removed that would cause runtime failures.
+-keepclassmembers class * extends com.google.android.gms.internal.play_billing.zzhk {
+  <fields>;
+}
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\ee43a25ab0f80bb83f44ade073ef7bb3\transformed\jetified-billing-7.1.1\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\df1f3b4d1b39d38eb34e3f510214357d\transformed\jetified-media3-exoplayer-1.4.1\proguard.txt
+# Proguard rules specific to the core module.
+
+# Constructors accessed via reflection in DefaultRenderersFactory
+-dontnote androidx.media3.decoder.vp9.LibvpxVideoRenderer
+-keepclassmembers class androidx.media3.decoder.vp9.LibvpxVideoRenderer {
+  <init>(long, android.os.Handler, androidx.media3.exoplayer.video.VideoRendererEventListener, int);
+}
+-dontnote androidx.media3.decoder.av1.Libgav1VideoRenderer
+-keepclassmembers class androidx.media3.decoder.av1.Libgav1VideoRenderer {
+  <init>(long, android.os.Handler, androidx.media3.exoplayer.video.VideoRendererEventListener, int);
+}
+-dontnote androidx.media3.decoder.ffmpeg.ExperimentalFfmpegVideoRenderer
+-keepclassmembers class androidx.media3.decoder.ffmpeg.ExperimentalFfmpegVideoRenderer {
+  <init>(long, android.os.Handler, androidx.media3.exoplayer.video.VideoRendererEventListener, int);
+}
+-dontnote androidx.media3.decoder.opus.LibopusAudioRenderer
+-keepclassmembers class androidx.media3.decoder.opus.LibopusAudioRenderer {
+  <init>(android.os.Handler, androidx.media3.exoplayer.audio.AudioRendererEventListener, androidx.media3.exoplayer.audio.AudioSink);
+}
+-dontnote androidx.media3.decoder.flac.LibflacAudioRenderer
+-keepclassmembers class androidx.media3.decoder.flac.LibflacAudioRenderer {
+  <init>(android.os.Handler, androidx.media3.exoplayer.audio.AudioRendererEventListener, androidx.media3.exoplayer.audio.AudioSink);
+}
+-dontnote androidx.media3.decoder.ffmpeg.FfmpegAudioRenderer
+-keepclassmembers class androidx.media3.decoder.ffmpeg.FfmpegAudioRenderer {
+  <init>(android.os.Handler, androidx.media3.exoplayer.audio.AudioRendererEventListener, androidx.media3.exoplayer.audio.AudioSink);
+}
+-dontnote androidx.media3.decoder.midi.MidiRenderer
+-keepclassmembers class androidx.media3.decoder.midi.MidiRenderer {
+  <init>(android.content.Context);
+}
+
+# Constructors accessed via reflection in DefaultDownloaderFactory
+-dontnote androidx.media3.exoplayer.dash.offline.DashDownloader
+-keepclassmembers class androidx.media3.exoplayer.dash.offline.DashDownloader {
+  <init>(androidx.media3.common.MediaItem, androidx.media3.datasource.cache.CacheDataSource$Factory, java.util.concurrent.Executor);
+}
+-dontnote androidx.media3.exoplayer.hls.offline.HlsDownloader
+-keepclassmembers class androidx.media3.exoplayer.hls.offline.HlsDownloader {
+  <init>(androidx.media3.common.MediaItem, androidx.media3.datasource.cache.CacheDataSource$Factory, java.util.concurrent.Executor);
+}
+-dontnote androidx.media3.exoplayer.smoothstreaming.offline.SsDownloader
+-keepclassmembers class androidx.media3.exoplayer.smoothstreaming.offline.SsDownloader {
+  <init>(androidx.media3.common.MediaItem, androidx.media3.datasource.cache.CacheDataSource$Factory, java.util.concurrent.Executor);
+}
+
+# Constructors accessed via reflection in DefaultMediaSourceFactory
+-dontnote androidx.media3.exoplayer.dash.DashMediaSource$Factory
+-keepclasseswithmembers class androidx.media3.exoplayer.dash.DashMediaSource$Factory {
+  <init>(androidx.media3.datasource.DataSource$Factory);
+}
+-dontnote androidx.media3.exoplayer.hls.HlsMediaSource$Factory
+-keepclasseswithmembers class androidx.media3.exoplayer.hls.HlsMediaSource$Factory {
+  <init>(androidx.media3.datasource.DataSource$Factory);
+}
+-dontnote androidx.media3.exoplayer.smoothstreaming.SsMediaSource$Factory
+-keepclasseswithmembers class androidx.media3.exoplayer.smoothstreaming.SsMediaSource$Factory {
+  <init>(androidx.media3.datasource.DataSource$Factory);
+}
+-dontnote androidx.media3.exoplayer.rtsp.RtspMediaSource$Factory
+-keepclasseswithmembers class androidx.media3.exoplayer.rtsp.RtspMediaSource$Factory {
+  <init>();
+}
+
+# Constructors and methods accessed via reflection in CompositingVideoSinkProvider
+-dontnote androidx.media3.effect.PreviewingSingleInputVideoGraph$Factory
+-keepclasseswithmembers class androidx.media3.effect.PreviewingSingleInputVideoGraph$Factory {
+  <init>(androidx.media3.common.VideoFrameProcessor$Factory);
+}
+-dontnote androidx.media3.effect.DefaultVideoFrameProcessor$Factory$Builder
+-keepclasseswithmembers class androidx.media3.effect.DefaultVideoFrameProcessor$Factory$Builder {
+  androidx.media3.effect.DefaultVideoFrameProcessor$Factory build();
+}
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\df1f3b4d1b39d38eb34e3f510214357d\transformed\jetified-media3-exoplayer-1.4.1\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\1590dd2f9339ee41ac33dce4af0b230e\transformed\jetified-media3-extractor-1.4.1\proguard.txt
+# Proguard rules specific to the extractor module.
+
+# Methods accessed via reflection in DefaultExtractorsFactory
+-dontnote androidx.media3.decoder.flac.FlacExtractor
+-keepclassmembers class androidx.media3.decoder.flac.FlacExtractor {
+  <init>(int);
+}
+-dontnote androidx.media3.decoder.flac.FlacLibrary
+-keepclassmembers class androidx.media3.decoder.flac.FlacLibrary {
+  public static boolean isAvailable();
+}
+-dontnote androidx.media3.decoder.midi.MidiExtractor
+-keepclassmembers class androidx.media3.decoder.midi.MidiExtractor {
+  <init>();
+}
+
+# Don't warn about checkerframework and Kotlin annotations
+-dontwarn org.checkerframework.**
+-dontwarn kotlin.annotations.jvm.**
+-dontwarn javax.annotation.**
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\1590dd2f9339ee41ac33dce4af0b230e\transformed\jetified-media3-extractor-1.4.1\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\121c84d7ad83abf82b4a9969fc2164ed\transformed\jetified-media3-datasource-1.4.1\proguard.txt
+# Proguard rules specific to the DataSource module.
+
+# Constant folding for resource integers may mean that a resource passed to this method appears to be unused. Keep the method to prevent this from happening.
+-keepclassmembers class androidx.media3.datasource.RawResourceDataSource {
+  public static android.net.Uri buildRawResourceUri(int);
+}
+
+# Constructors accessed via reflection in DefaultDataSource
+-dontnote androidx.media3.datasource.rtmp.RtmpDataSource
+-keepclassmembers class androidx.media3.datasource.rtmp.RtmpDataSource {
+  <init>();
+}
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\121c84d7ad83abf82b4a9969fc2164ed\transformed\jetified-media3-datasource-1.4.1\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\4d1fb0c1e6c0bef75424acd71ec49648\transformed\jetified-media3-common-1.4.1\proguard.txt
+# Proguard rules specific to the common module.
+
+# Don't warn about checkerframework and Kotlin annotations
+-dontwarn org.checkerframework.**
+-dontwarn kotlin.annotations.jvm.**
+-dontwarn javax.annotation.**
+
+# From https://github.com/google/guava/wiki/UsingProGuardWithGuava
+-dontwarn java.lang.ClassValue
+-dontwarn java.lang.SafeVarargs
+-dontwarn javax.lang.model.element.Modifier
+-dontwarn sun.misc.Unsafe
+
+# Don't warn about Guava's compile-only dependencies.
+# These lines are needed for ProGuard but not R8.
+-dontwarn com.google.errorprone.annotations.**
+-dontwarn com.google.j2objc.annotations.**
+-dontwarn org.codehaus.mojo.animal_sniffer.IgnoreJRERequirement
+
+# Workaround for https://issuetracker.google.com/issues/112297269
+# This is needed for ProGuard but not R8.
+-keepclassmembernames class com.google.common.base.Function { *; }
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\4d1fb0c1e6c0bef75424acd71ec49648\transformed\jetified-media3-common-1.4.1\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\cdc374e1e807b35ca24f9f3eb4c71962\transformed\jetified-media3-ui-1.4.1\proguard.txt
+# Proguard rules specific to the UI module.
+
+# Constructor method and classes accessed via reflection in PlayerView
+-dontnote androidx.media3.exoplayer.video.spherical.SphericalGLSurfaceView
+-keepclassmembers class androidx.media3.exoplayer.video.spherical.SphericalGLSurfaceView {
+  <init>(android.content.Context);
+}
+-dontnote androidx.media3.exoplayer.video.VideoDecoderGLSurfaceView
+-keepclassmembers class androidx.media3.exoplayer.video.VideoDecoderGLSurfaceView {
+  <init>(android.content.Context);
+}
+-keepnames class androidx.media3.exoplayer.ExoPlayer {}
+-keepclassmembers class androidx.media3.exoplayer.ExoPlayer {
+  void setImageOutput(androidx.media3.exoplayer.image.ImageOutput);
+}
+-keepclasseswithmembers class androidx.media3.exoplayer.image.ImageOutput {
+  void onImageAvailable(long, android.graphics.Bitmap);
+}
+
+# Constructor method accessed via reflection in TrackSelectionDialogBuilder
+-dontnote androidx.appcompat.app.AlertDialog.Builder
+-keepclassmembers class androidx.appcompat.app.AlertDialog$Builder {
+  <init>(android.content.Context, int);
+  public android.content.Context getContext();
+  public androidx.appcompat.app.AlertDialog$Builder setTitle(java.lang.CharSequence);
+  public androidx.appcompat.app.AlertDialog$Builder setView(android.view.View);
+  public androidx.appcompat.app.AlertDialog$Builder setPositiveButton(int, android.content.DialogInterface$OnClickListener);
+  public androidx.appcompat.app.AlertDialog$Builder setNegativeButton(int, android.content.DialogInterface$OnClickListener);
+  public androidx.appcompat.app.AlertDialog create();
+}
+# Equivalent methods needed when the library is de-jetified.
+-dontnote androidx.appcompat.app.AlertDialog.Builder
+-keepclassmembers class androidx.appcompat.app.AlertDialog$Builder {
+  <init>(android.content.Context, int);
+  public android.content.Context getContext();
+  public androidx.appcompat.app.AlertDialog$Builder setTitle(java.lang.CharSequence);
+  public androidx.appcompat.app.AlertDialog$Builder setView(android.view.View);
+  public androidx.appcompat.app.AlertDialog$Builder setPositiveButton(int, android.content.DialogInterface$OnClickListener);
+  public androidx.appcompat.app.AlertDialog$Builder setNegativeButton(int, android.content.DialogInterface$OnClickListener);
+  public androidx.appcompat.app.AlertDialog create();
+}
+
+# Don't warn about checkerframework and Kotlin annotations
+-dontwarn org.checkerframework.**
+-dontwarn kotlin.annotations.jvm.**
+-dontwarn javax.annotation.**
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\cdc374e1e807b35ca24f9f3eb4c71962\transformed\jetified-media3-ui-1.4.1\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\65cc7250f49752d295bdb3284ce8c3c6\transformed\jetified-exoplayer-ui-2.18.2\proguard.txt
+# Proguard rules specific to the UI module.
+
+# Constructor method accessed via reflection in StyledPlayerView
+-dontnote com.google.android.exoplayer2.video.spherical.SphericalGLSurfaceView
+-keepclassmembers class com.google.android.exoplayer2.video.spherical.SphericalGLSurfaceView {
+  <init>(android.content.Context);
+}
+-dontnote com.google.android.exoplayer2.video.VideoDecoderGLSurfaceView
+-keepclassmembers class com.google.android.exoplayer2.video.VideoDecoderGLSurfaceView {
+  <init>(android.content.Context);
+}
+
+# Constructor method accessed via reflection in TrackSelectionDialogBuilder
+-dontnote androidx.appcompat.app.AlertDialog.Builder
+-keepclassmembers class androidx.appcompat.app.AlertDialog$Builder {
+  <init>(android.content.Context, int);
+  public android.content.Context getContext();
+  public androidx.appcompat.app.AlertDialog$Builder setTitle(java.lang.CharSequence);
+  public androidx.appcompat.app.AlertDialog$Builder setView(android.view.View);
+  public androidx.appcompat.app.AlertDialog$Builder setPositiveButton(int, android.content.DialogInterface$OnClickListener);
+  public androidx.appcompat.app.AlertDialog$Builder setNegativeButton(int, android.content.DialogInterface$OnClickListener);
+  public androidx.appcompat.app.AlertDialog create();
+}
+# Equivalent methods needed when the library is de-jetified.
+-dontnote androidx.appcompat.app.AlertDialog.Builder
+-keepclassmembers class androidx.appcompat.app.AlertDialog$Builder {
+  <init>(android.content.Context, int);
+  public android.content.Context getContext();
+  public androidx.appcompat.app.AlertDialog$Builder setTitle(java.lang.CharSequence);
+  public androidx.appcompat.app.AlertDialog$Builder setView(android.view.View);
+  public androidx.appcompat.app.AlertDialog$Builder setPositiveButton(int, android.content.DialogInterface$OnClickListener);
+  public androidx.appcompat.app.AlertDialog$Builder setNegativeButton(int, android.content.DialogInterface$OnClickListener);
+  public androidx.appcompat.app.AlertDialog create();
+}
+
+# Don't warn about checkerframework and Kotlin annotations
+-dontwarn org.checkerframework.**
+-dontwarn kotlin.annotations.jvm.**
+-dontwarn javax.annotation.**
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\65cc7250f49752d295bdb3284ce8c3c6\transformed\jetified-exoplayer-ui-2.18.2\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\66c2153c4d908fbd7590bfbeac854d50\transformed\jetified-bytedance-adapter-7.8.0.8.0\proguard.txt
+# Add project specific ProGuard rules here.
+# By default, the flags in this file are appended to flags specified
+# in /Users/basil/Library/Android/sdk/tools/proguard/proguard-android.txt
+# You can edit the include path and order by changing the proguardFiles
+# directive in build.gradle.
+#
+# For more details, see
+#   http://developer.android.com/guide/developing/tools/proguard.html
+
+# Add any project specific keep options here:
+
+# If your project uses WebView with JS, uncomment the following
+# and specify the fully qualified class name to the JavaScript interface
+# class:
+#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
+#   public *;
+#}
+
+-keep public interface com.bytedance.sdk.openadsdk.downloadnew.** {*;}
+-keep class com.pgl.sys.ces.* {*;}
+
+-keep class com.bytedance.sdk.openadsdk.** { *; }
+-keep class com.bytedance.frameworks.** { *; }
+
+-keep class ms.bd.c.Pgl.**{*;}
+-keep class com.bytedance.mobsec.metasec.ml.**{*;}
+
+-keep class com.ss.android.**{*;}
+
+-keep class com.bytedance.embedapplog.** {*;}
+-keep class com.bytedance.embed_dr.** {*;}
+
+-keep class com.bykv.vk.** {*;}
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\66c2153c4d908fbd7590bfbeac854d50\transformed\jetified-bytedance-adapter-7.8.0.8.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\c9f9e5e9e2f4515b0df2ffa5bfc799fb\transformed\jetified-pag-sdk-7.8.0.8\proguard.txt
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\c9f9e5e9e2f4515b0df2ffa5bfc799fb\transformed\jetified-pag-sdk-7.8.0.8\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\757ecbcfe3bc4a28d2336e829c9e0e83\transformed\jetified-pag-sdk-ad-unfat-7808-20251202215202-release\proguard.txt
+-ignorewarnings
+-keep class com.bytedance.sdk.** { *; }
+-keep class com.bytedance.adsdk.** { *; }
+-keep class com.bytedance.mobsec.** { *; }
+-keep class com.bytedance.applog.** { *; }
+-keep class com.apm.insight.** { *; }
+-keep class com.bykv.vk.openvk.component.** { *; }
+-keep class com.com.bytedance.overseas.sdk.** { *; }
+-keep class ms.bd.o.Pgl.** { *; }
+-keep class com.bykv.vk.openvk.preload.**{*;}
+-keep class com.iab.omid.library.bytedance2.**{*;}
+-keep class com.pgl.ssdk.**{*;}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\757ecbcfe3bc4a28d2336e829c9e0e83\transformed\jetified-pag-sdk-ad-unfat-7808-20251202215202-release\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\da92dfd37a85769679c182bb71502319\transformed\jetified-bidmachine-adapter-3.5.1.0\proguard.txt
+# Add project specific ProGuard rules here.
+# By default, the flags in this file are appended to flags specified
+# in /Users/basil/Library/Android/sdk/tools/proguard/proguard-android.txt
+# You can edit the include path and order by changing the proguardFiles
+# directive in build.gradle.
+#
+# For more details, see
+#   http://developer.android.com/guide/developing/tools/proguard.html
+
+# Add any project specific keep options here:
+
+# If your project uses WebView with JS, uncomment the following
+# and specify the fully qualified class name to the JavaScript interface
+# class:
+#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
+#   public *;
+#}
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\da92dfd37a85769679c182bb71502319\transformed\jetified-bidmachine-adapter-3.5.1.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\213b732d6be29ad6582e9f21aeeee275\transformed\jetified-ads-3.5.1\proguard.txt
+# BidMachine Proguard config
+
+# Keep public classes and methods.
+-keep public class io.bidmachine.* { *; }
+-keepattributes EnclosingMethod, InnerClasses, Signature, JavascriptInterface
+-dontwarn sun.misc.Unsafe
+# Common protobuf rules
+-keep class io.bidmachine.protobuf.** { *; }
+-keep class * implements com.explorestack.protobuf.ProtocolMessageEnum { *; }
+
+# Google Play Services Common
+-keep class com.google.android.gms.common.** { *; }
+-dontwarn com.google.android.gms.common.**
+
+# Google Play Services Tasks
+-keep class com.google.android.gms.tasks.** { *; }
+-dontwarn com.google.android.gms.tasks.**
+
+# Google Play Services AppSet
+-keep class com.google.android.gms.appset.** { *; }
+-dontwarn com.google.android.gms.appset.**
+
+# Android Install Referrer
+-keep class com.android.installreferrer.** { *; }
+-dontwarn com.android.installreferrer.**
+
+# Huawei Ads Kit
+-keep class com.huawei.hms.ads.identifier.** { *; }
+-dontwarn com.huawei.hms.ads.identifier.**
+# Start generated part, do not modify manually
+-keep class com.explorestack.protobuf.AbstractMessage { *; }
+-keep class com.explorestack.protobuf.AbstractMessage$* { *; }
+-keep class com.explorestack.protobuf.Any { *; }
+-keep class com.explorestack.protobuf.Any$* { *; }
+-keep class com.explorestack.protobuf.BoolValue { *; }
+-keep class com.explorestack.protobuf.BoolValue$* { *; }
+-keep class com.explorestack.protobuf.ByteString { *; }
+-keep class com.explorestack.protobuf.ByteString$* { *; }
+-keep class com.explorestack.protobuf.BytesValue { *; }
+-keep class com.explorestack.protobuf.BytesValue$* { *; }
+-keep class com.explorestack.protobuf.Descriptors { *; }
+-keep class com.explorestack.protobuf.Descriptors$* { *; }
+-keep class com.explorestack.protobuf.DoubleValue { *; }
+-keep class com.explorestack.protobuf.DoubleValue$* { *; }
+-keep class com.explorestack.protobuf.InvalidProtocolBufferException { *; }
+-keep class com.explorestack.protobuf.InvalidProtocolBufferException$* { *; }
+-keep class com.explorestack.protobuf.ListValue { *; }
+-keep class com.explorestack.protobuf.ListValue$* { *; }
+-keep class com.explorestack.protobuf.Message { *; }
+-keep class com.explorestack.protobuf.Message$* { *; }
+-keep class com.explorestack.protobuf.MessageLite { *; }
+-keep class com.explorestack.protobuf.MessageLite$* { *; }
+-keep class com.explorestack.protobuf.MessageOrBuilder { *; }
+-keep class com.explorestack.protobuf.MessageOrBuilder$* { *; }
+-keep class com.explorestack.protobuf.NullValue { *; }
+-keep class com.explorestack.protobuf.NullValue$* { *; }
+-keep class com.explorestack.protobuf.StringValue { *; }
+-keep class com.explorestack.protobuf.StringValue$* { *; }
+-keep class com.explorestack.protobuf.Struct { *; }
+-keep class com.explorestack.protobuf.Struct$* { *; }
+-keep class com.explorestack.protobuf.TextFormat { *; }
+-keep class com.explorestack.protobuf.TextFormat$* { *; }
+-keep class com.explorestack.protobuf.Timestamp { *; }
+-keep class com.explorestack.protobuf.Timestamp$* { *; }
+-keep class com.explorestack.protobuf.UInt32Value { *; }
+-keep class com.explorestack.protobuf.UInt32Value$* { *; }
+-keep class com.explorestack.protobuf.UInt64Value { *; }
+-keep class com.explorestack.protobuf.UInt64Value$* { *; }
+-keep class com.explorestack.protobuf.Value { *; }
+-keep class com.explorestack.protobuf.Value$* { *; }
+-keep class com.explorestack.protobuf.adcom.Ad { *; }
+-keep class com.explorestack.protobuf.adcom.Ad$* { *; }
+-keep class com.explorestack.protobuf.adcom.ApiFramework { *; }
+-keep class com.explorestack.protobuf.adcom.ApiFramework$* { *; }
+-keep class com.explorestack.protobuf.adcom.ConnectionStatus { *; }
+-keep class com.explorestack.protobuf.adcom.ConnectionStatus$* { *; }
+-keep class com.explorestack.protobuf.adcom.ConnectionType { *; }
+-keep class com.explorestack.protobuf.adcom.ConnectionType$* { *; }
+-keep class com.explorestack.protobuf.adcom.Context { *; }
+-keep class com.explorestack.protobuf.adcom.Context$* { *; }
+-keep class com.explorestack.protobuf.adcom.Context.Geo { *; }
+-keep class com.explorestack.protobuf.adcom.Context.Geo$* { *; }
+-keep class com.explorestack.protobuf.adcom.Context.Regs { *; }
+-keep class com.explorestack.protobuf.adcom.Context.Regs$* { *; }
+-keep class com.explorestack.protobuf.adcom.Context.Restrictions { *; }
+-keep class com.explorestack.protobuf.adcom.Context.Restrictions$* { *; }
+-keep class com.explorestack.protobuf.adcom.DeviceType { *; }
+-keep class com.explorestack.protobuf.adcom.DeviceType$* { *; }
+-keep class com.explorestack.protobuf.adcom.EventType { *; }
+-keep class com.explorestack.protobuf.adcom.EventType$* { *; }
+-keep class com.explorestack.protobuf.adcom.LocationType { *; }
+-keep class com.explorestack.protobuf.adcom.LocationType$* { *; }
+-keep class com.explorestack.protobuf.adcom.NativeAssetPosition { *; }
+-keep class com.explorestack.protobuf.adcom.NativeAssetPosition$* { *; }
+-keep class com.explorestack.protobuf.adcom.NativeDataAssetType { *; }
+-keep class com.explorestack.protobuf.adcom.NativeDataAssetType$* { *; }
+-keep class com.explorestack.protobuf.adcom.NativeImageAssetType { *; }
+-keep class com.explorestack.protobuf.adcom.NativeImageAssetType$* { *; }
+-keep class com.explorestack.protobuf.adcom.OS { *; }
+-keep class com.explorestack.protobuf.adcom.OS$* { *; }
+-keep class com.explorestack.protobuf.adcom.Placement { *; }
+-keep class com.explorestack.protobuf.adcom.Placement$* { *; }
+-keep class com.explorestack.protobuf.adcom.PlacementPosition { *; }
+-keep class com.explorestack.protobuf.adcom.PlacementPosition$* { *; }
+-keep class com.explorestack.protobuf.adcom.SizeUnit { *; }
+-keep class com.explorestack.protobuf.adcom.SizeUnit$* { *; }
+-keep class com.explorestack.protobuf.adcom.VideoCreativeType { *; }
+-keep class com.explorestack.protobuf.adcom.VideoCreativeType$* { *; }
+-keep class com.explorestack.protobuf.adcom.VideoPlacementType { *; }
+-keep class com.explorestack.protobuf.adcom.VideoPlacementType$* { *; }
+-keep class com.explorestack.protobuf.openrtb.Openrtb { *; }
+-keep class com.explorestack.protobuf.openrtb.Openrtb$* { *; }
+-keep class com.explorestack.protobuf.openrtb.Request { *; }
+-keep class com.explorestack.protobuf.openrtb.Request$* { *; }
+-keep class com.explorestack.protobuf.openrtb.Response { *; }
+-keep class com.explorestack.protobuf.openrtb.Response$* { *; }
+# End generated part
+# BidMachine SDK fix proguard rules
+# Kotlin enum ExceptionInInitializerError on gradle plugin 4.x.x
+-keepclassmembers class **$WhenMappings {
+    <fields>;
+}
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\213b732d6be29ad6582e9f21aeeee275\transformed\jetified-ads-3.5.1\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\114ad6df923665240fe5b9b715ad84b4\transformed\jetified-rendering-3.5.1\proguard.txt
+
+# BidMachine SDK fix proguard rules
+# Kotlin enum ExceptionInInitializerError on gradle plugin 4.x.x
+-keepclassmembers class **$WhenMappings {
+    <fields>;
+}
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\114ad6df923665240fe5b9b715ad84b4\transformed\jetified-rendering-3.5.1\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\86d3eac826ea47998e54e036b3a6979f\transformed\jetified-media3-exoplayer-1.7.1.0\proguard.txt
+# Proguard rules specific to the core module.
+
+# Constructors accessed via reflection in DefaultRenderersFactory
+-dontnote io.bidmachine.media3.decoder.vp9.LibvpxVideoRenderer
+-keepclassmembers class io.bidmachine.media3.decoder.vp9.LibvpxVideoRenderer {
+  <init>(long, android.os.Handler, io.bidmachine.media3.exoplayer.video.VideoRendererEventListener, int);
+}
+-dontnote io.bidmachine.media3.decoder.av1.Libgav1VideoRenderer
+-keepclassmembers class io.bidmachine.media3.decoder.av1.Libgav1VideoRenderer {
+  <init>(long, android.os.Handler, io.bidmachine.media3.exoplayer.video.VideoRendererEventListener, int);
+}
+-dontnote io.bidmachine.media3.decoder.ffmpeg.ExperimentalFfmpegVideoRenderer
+-keepclassmembers class io.bidmachine.media3.decoder.ffmpeg.ExperimentalFfmpegVideoRenderer {
+  <init>(long, android.os.Handler, io.bidmachine.media3.exoplayer.video.VideoRendererEventListener, int);
+}
+-dontnote io.bidmachine.media3.decoder.opus.LibopusAudioRenderer
+-keepclassmembers class io.bidmachine.media3.decoder.opus.LibopusAudioRenderer {
+  <init>(android.os.Handler, io.bidmachine.media3.exoplayer.audio.AudioRendererEventListener, io.bidmachine.media3.exoplayer.audio.AudioSink);
+}
+-dontnote io.bidmachine.media3.decoder.flac.LibflacAudioRenderer
+-keepclassmembers class io.bidmachine.media3.decoder.flac.LibflacAudioRenderer {
+  <init>(android.os.Handler, io.bidmachine.media3.exoplayer.audio.AudioRendererEventListener, io.bidmachine.media3.exoplayer.audio.AudioSink);
+}
+-dontnote io.bidmachine.media3.decoder.iamf.LibiamfAudioRenderer
+-keepclassmembers class io.bidmachine.media3.decoder.iamf.LibiamfAudioRenderer {
+  <init>(android.content.Context, android.os.Handler, io.bidmachine.media3.exoplayer.audio.AudioRendererEventListener, io.bidmachine.media3.exoplayer.audio.AudioSink);
+}
+-dontnote io.bidmachine.media3.decoder.ffmpeg.FfmpegAudioRenderer
+-keepclassmembers class io.bidmachine.media3.decoder.ffmpeg.FfmpegAudioRenderer {
+  <init>(android.os.Handler, io.bidmachine.media3.exoplayer.audio.AudioRendererEventListener, io.bidmachine.media3.exoplayer.audio.AudioSink);
+}
+-dontnote io.bidmachine.media3.decoder.midi.MidiRenderer
+-keepclassmembers class io.bidmachine.media3.decoder.midi.MidiRenderer {
+  <init>(android.content.Context, android.os.Handler, io.bidmachine.media3.exoplayer.audio.AudioRendererEventListener, io.bidmachine.media3.exoplayer.audio.AudioSink);
+}
+-dontnote io.bidmachine.media3.decoder.mpegh.MpeghAudioRenderer
+-keepclassmembers class io.bidmachine.media3.decoder.mpegh.MpeghAudioRenderer {
+  <init>(android.os.Handler, io.bidmachine.media3.exoplayer.audio.AudioRendererEventListener, io.bidmachine.media3.exoplayer.audio.AudioSink);
+}
+
+# Constructors accessed via reflection in DefaultDownloaderFactory
+-dontnote io.bidmachine.media3.exoplayer.dash.offline.DashDownloader
+-keepclassmembers class io.bidmachine.media3.exoplayer.dash.offline.DashDownloader {
+  <init>(io.bidmachine.media3.common.MediaItem, io.bidmachine.media3.datasource.cache.CacheDataSource$Factory, java.util.concurrent.Executor);
+}
+-dontnote io.bidmachine.media3.exoplayer.hls.offline.HlsDownloader
+-keepclassmembers class io.bidmachine.media3.exoplayer.hls.offline.HlsDownloader {
+  <init>(io.bidmachine.media3.common.MediaItem, io.bidmachine.media3.datasource.cache.CacheDataSource$Factory, java.util.concurrent.Executor);
+}
+-dontnote io.bidmachine.media3.exoplayer.smoothstreaming.offline.SsDownloader
+-keepclassmembers class io.bidmachine.media3.exoplayer.smoothstreaming.offline.SsDownloader {
+  <init>(io.bidmachine.media3.common.MediaItem, io.bidmachine.media3.datasource.cache.CacheDataSource$Factory, java.util.concurrent.Executor);
+}
+
+# Constructors accessed via reflection in DefaultMediaSourceFactory
+-dontnote io.bidmachine.media3.exoplayer.dash.DashMediaSource$Factory
+-keepclasseswithmembers class io.bidmachine.media3.exoplayer.dash.DashMediaSource$Factory {
+  <init>(io.bidmachine.media3.datasource.DataSource$Factory);
+}
+-dontnote io.bidmachine.media3.exoplayer.hls.HlsMediaSource$Factory
+-keepclasseswithmembers class io.bidmachine.media3.exoplayer.hls.HlsMediaSource$Factory {
+  <init>(io.bidmachine.media3.datasource.DataSource$Factory);
+}
+-dontnote io.bidmachine.media3.exoplayer.smoothstreaming.SsMediaSource$Factory
+-keepclasseswithmembers class io.bidmachine.media3.exoplayer.smoothstreaming.SsMediaSource$Factory {
+  <init>(io.bidmachine.media3.datasource.DataSource$Factory);
+}
+-dontnote io.bidmachine.media3.exoplayer.rtsp.RtspMediaSource$Factory
+-keepclasseswithmembers class io.bidmachine.media3.exoplayer.rtsp.RtspMediaSource$Factory {
+  <init>();
+}
+
+# Constructors and methods accessed via reflection in PlaybackVideoGraphWrapper
+-dontnote io.bidmachine.media3.effect.PreviewingSingleInputVideoGraph$Factory
+-keepclasseswithmembers class io.bidmachine.media3.effect.PreviewingSingleInputVideoGraph$Factory {
+  <init>(io.bidmachine.media3.common.VideoFrameProcessor$Factory);
+}
+-dontnote io.bidmachine.media3.effect.DefaultVideoFrameProcessor$Factory$Builder
+-keepclasseswithmembers class io.bidmachine.media3.effect.DefaultVideoFrameProcessor$Factory$Builder {
+  io.bidmachine.media3.effect.DefaultVideoFrameProcessor$Factory build();
+}
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\86d3eac826ea47998e54e036b3a6979f\transformed\jetified-media3-exoplayer-1.7.1.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\fd4deffa266fc20a731f81e5b25b80e3\transformed\jetified-media3-extractor-1.7.1.0\proguard.txt
+# Proguard rules specific to the extractor module.
+
+# Methods accessed via reflection in DefaultExtractorsFactory
+-dontnote io.bidmachine.media3.decoder.flac.FlacExtractor
+-keepclassmembers class io.bidmachine.media3.decoder.flac.FlacExtractor {
+  <init>(int);
+}
+-dontnote io.bidmachine.media3.decoder.flac.FlacLibrary
+-keepclassmembers class io.bidmachine.media3.decoder.flac.FlacLibrary {
+  public static boolean isAvailable();
+}
+-dontnote io.bidmachine.media3.decoder.midi.MidiExtractor
+-keepclassmembers class io.bidmachine.media3.decoder.midi.MidiExtractor {
+  <init>();
+}
+
+# Don't warn about checkerframework and Kotlin annotations
+-dontwarn org.checkerframework.**
+-dontwarn kotlin.annotations.jvm.**
+-dontwarn javax.annotation.**
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\fd4deffa266fc20a731f81e5b25b80e3\transformed\jetified-media3-extractor-1.7.1.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\d0bcb3f6941cbec42050622884ff03d8\transformed\jetified-media3-datasource-1.7.1.0\proguard.txt
+# Proguard rules specific to the DataSource module.
+
+# Constant folding for resource integers may mean that a resource passed to this method appears to be unused. Keep the method to prevent this from happening.
+-keepclassmembers class io.bidmachine.media3.datasource.RawResourceDataSource {
+  public static android.net.Uri buildRawResourceUri(int);
+}
+
+# Constructors accessed via reflection in DefaultDataSource
+-dontnote io.bidmachine.media3.datasource.rtmp.RtmpDataSource
+-keepclassmembers class io.bidmachine.media3.datasource.rtmp.RtmpDataSource {
+  <init>();
+}
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\d0bcb3f6941cbec42050622884ff03d8\transformed\jetified-media3-datasource-1.7.1.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\d822098642c70bdc68c47059c0a45275\transformed\jetified-media3-common-1.7.1.0\proguard.txt
+# Proguard rules specific to the common module.
+
+# Don't warn about checkerframework and Kotlin annotations
+-dontwarn org.checkerframework.**
+-dontwarn kotlin.annotations.jvm.**
+-dontwarn javax.annotation.**
+
+# From https://github.com/google/guava/wiki/UsingProGuardWithGuava
+-dontwarn java.lang.ClassValue
+-dontwarn java.lang.SafeVarargs
+-dontwarn javax.lang.model.element.Modifier
+-dontwarn sun.misc.Unsafe
+
+# Don't warn about Guava's compile-only dependencies.
+# These lines are needed for ProGuard but not R8.
+-dontwarn com.google.errorprone.annotations.**
+-dontwarn com.google.j2objc.annotations.**
+-dontwarn org.codehaus.mojo.animal_sniffer.IgnoreJRERequirement
+
+# Workaround for https://issuetracker.google.com/issues/112297269
+# This is needed for ProGuard but not R8.
+-keepclassmembernames class com.google.common.base.Function { *; }
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\d822098642c70bdc68c47059c0a45275\transformed\jetified-media3-common-1.7.1.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\314c198e01cbd91e2cd2b679d900619b\transformed\jetified-media3-ui-1.7.1.0\proguard.txt
+# Proguard rules specific to the UI module.
+
+# Constructor method and classes accessed via reflection in PlayerView
+-dontnote io.bidmachine.media3.exoplayer.video.spherical.SphericalGLSurfaceView
+-keepclassmembers class io.bidmachine.media3.exoplayer.video.spherical.SphericalGLSurfaceView {
+  <init>(android.content.Context);
+}
+-dontnote io.bidmachine.media3.exoplayer.video.VideoDecoderGLSurfaceView
+-keepclassmembers class io.bidmachine.media3.exoplayer.video.VideoDecoderGLSurfaceView {
+  <init>(android.content.Context);
+}
+-keepnames class io.bidmachine.media3.exoplayer.ExoPlayer {}
+-keepclassmembers class io.bidmachine.media3.exoplayer.ExoPlayer {
+  void setImageOutput(io.bidmachine.media3.exoplayer.image.ImageOutput);
+}
+-keepclasseswithmembers class io.bidmachine.media3.exoplayer.image.ImageOutput {
+  void onImageAvailable(long, android.graphics.Bitmap);
+}
+
+# Constructor method accessed via reflection in TrackSelectionDialogBuilder
+-dontnote androidx.appcompat.app.AlertDialog.Builder
+-keepclassmembers class androidx.appcompat.app.AlertDialog$Builder {
+  <init>(android.content.Context, int);
+  public android.content.Context getContext();
+  public androidx.appcompat.app.AlertDialog$Builder setTitle(java.lang.CharSequence);
+  public androidx.appcompat.app.AlertDialog$Builder setView(android.view.View);
+  public androidx.appcompat.app.AlertDialog$Builder setPositiveButton(int, android.content.DialogInterface$OnClickListener);
+  public androidx.appcompat.app.AlertDialog$Builder setNegativeButton(int, android.content.DialogInterface$OnClickListener);
+  public androidx.appcompat.app.AlertDialog create();
+}
+# Equivalent methods needed when the library is de-jetified.
+-dontnote android.support.v7.app.AlertDialog.Builder
+-keepclassmembers class android.support.v7.app.AlertDialog$Builder {
+  <init>(android.content.Context, int);
+  public android.content.Context getContext();
+  public android.support.v7.app.AlertDialog$Builder setTitle(java.lang.CharSequence);
+  public android.support.v7.app.AlertDialog$Builder setView(android.view.View);
+  public android.support.v7.app.AlertDialog$Builder setPositiveButton(int, android.content.DialogInterface$OnClickListener);
+  public android.support.v7.app.AlertDialog$Builder setNegativeButton(int, android.content.DialogInterface$OnClickListener);
+  public android.support.v7.app.AlertDialog create();
+}
+
+# Don't warn about checkerframework and Kotlin annotations
+-dontwarn org.checkerframework.**
+-dontwarn kotlin.annotations.jvm.**
+-dontwarn javax.annotation.**
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\314c198e01cbd91e2cd2b679d900619b\transformed\jetified-media3-ui-1.7.1.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\83dda620e3bd661d9959d43ee0a0af90\transformed\recyclerview-1.3.2\proguard.txt
+# Copyright (C) 2015 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# When layoutManager xml attribute is used, RecyclerView inflates
+#LayoutManagers' constructors using reflection.
+-keep public class * extends androidx.recyclerview.widget.RecyclerView$LayoutManager {
+    public <init>(android.content.Context, android.util.AttributeSet, int, int);
+    public <init>();
+}
+
+-keepclassmembers class androidx.recyclerview.widget.RecyclerView {
+    public void suppressLayout(boolean);
+    public boolean isLayoutSuppressed();
+}
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\83dda620e3bd661d9959d43ee0a0af90\transformed\recyclerview-1.3.2\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\73b20f7d1e7416b3256a0a282e1a4e87\transformed\jetified-applovin-sdk-13.5.1\proguard.txt
+# Add project specific ProGuard rules here.
+
+# By default, the flags in this file are appended to flags specified
+# in /Users/username/Library/Android/sdk/tools/proguard/proguard-android.txt
+# You can edit the include path and order by changing the proguardFiles
+# directive in build.gradle.
+#
+# For more details, see
+#   http://developer.android.com/guide/developing/tools/proguard.html
+
+# Add any project specific keep options here:
+
+# If your project uses WebView with JS, uncomment the following
+# and specify the fully qualified class name to the JavaScript interface
+# class:
+#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
+#   public *;
+#}
+
+
+# Do not warn about unknown referenced methods if compiling against older Android versions or Google Play Services Identifier APIs without reflection
+-dontwarn com.applovin.**
+-dontwarn androidx.lifecycle.*
+-keepattributes SourceFile,LineNumberTable,Signature,InnerClasses,Exceptions,*Annotation*
+-keep class com.applovin.** { *; }
+-keep class com.iab.omid.library.applovin.** { *; }
+-keep class com.google.android.gms.ads.identifier.** { *; }
+-keep class com.google.android.gms.appset.** { *; }
+-keep class com.google.android.gms.tasks.** { *; }
+-keep public class com.google.android.ump.** { public protected *; }
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\73b20f7d1e7416b3256a0a282e1a4e87\transformed\jetified-applovin-sdk-13.5.1\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\045a00f6d4d4d191e73f871e7ca05a60\transformed\jetified-google-ad-manager-adapter-24.9.0.0\proguard.txt
+# Add project specific ProGuard rules here.
+# By default, the flags in this file are appended to flags specified
+# in /Users/basil/Library/Android/sdk/tools/proguard/proguard-android.txt
+# You can edit the include path and order by changing the proguardFiles
+# directive in build.gradle.
+#
+# For more details, see
+#   http://developer.android.com/guide/developing/tools/proguard.html
+
+# Add any project specific keep options here:
+
+# If your project uses WebView with JS, uncomment the following
+# and specify the fully qualified class name to the JavaScript interface
+# class:
+#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
+#   public *;
+#}
+
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\045a00f6d4d4d191e73f871e7ca05a60\transformed\jetified-google-ad-manager-adapter-24.9.0.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\d7110291061fe92af3cb78e8e1031258\transformed\jetified-google-adapter-24.9.0.0\proguard.txt
+# Add project specific ProGuard rules here.
+# By default, the flags in this file are appended to flags specified
+# in /Users/basil/Library/Android/sdk/tools/proguard/proguard-android.txt
+# You can edit the include path and order by changing the proguardFiles
+# directive in build.gradle.
+#
+# For more details, see
+#   http://developer.android.com/guide/developing/tools/proguard.html
+
+# Add any project specific keep options here:
+
+# If your project uses WebView with JS, uncomment the following
+# and specify the fully qualified class name to the JavaScript interface
+# class:
+#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
+#   public *;
+#}
+
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\d7110291061fe92af3cb78e8e1031258\transformed\jetified-google-adapter-24.9.0.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\968761a6b77c918a5b0c35f79c77a21f\transformed\jetified-play-services-ads-24.9.0\proguard.txt
+-keep public class com.google.android.gms.ads.internal.ClientApi {
+  <init>();
+}
+
+# When built for Android API level < 30, Proguard warns that it can't find
+# android.telephony.TelephonyDisplayInfo (since it was added only in API level
+# 30). But, all its usages are guarded by runtime checks of the API level.
+# Hence, it is safe to suppress Proguard's warnings.
+-dontwarn android.telephony.TelephonyDisplayInfo
+
+# When built for Android API level < 30, Proguard warns that it can't find
+# android.view.Surface#setFrameRate(float, int) (since it was added only in API
+# level 30). But, all its usages are guarded by runtime checks of the API level.
+# Hence, it is safe to suppress Proguard's warnings.
+-dontwarn android.view.Surface
+
+# When built for Android API level < 31, Proguard warns that it can't find
+# android.media.ApplicationMediaCapabilities (since it was added only in API
+# level 31). But, all its usages are guarded by runtime checks of the API level.
+# Hence, it is safe to suppress Proguard's warnings.
+-dontwarn android.media.ApplicationMediaCapabilities
+
+# When built for Android API level < 31, Proguard warns that it can't find
+# android.media.MediaFeature (since it was added only in API level 31). But,
+# all its usages are guarded by runtime checks of the API level.
+# Hence, it is safe to suppress Proguard's warnings.
+-dontwarn android.media.MediaFeature
+
+# When built for Android API level < 31, Proguard warns that it can't find
+# android.media.ApplicationMediaCapabilities$Builder (since it was added only in
+# API level 31). But, all its usages are guarded by runtime checks of the API
+# level. Hence, it is safe to suppress Proguard's warnings.
+-dontwarn android.media.ApplicationMediaCapabilities$Builder
+
+# When built for Android API level < 31, Proguard warns that it can't find
+# android.media.MediaFeature$HdrType (since it was added only in API level 31).
+# But, all its usages are guarded by runtime checks of the API level.
+# Hence, it is safe to suppress Proguard's warnings.
+-dontwarn android.media.MediaFeature$HdrType
+
+# When built for Android API level < 32, Proguard warns that it can't find
+# android.media.AudioAttributes$Builder (since it was added only in API level
+# 32). But, all its usages are guarded by runtime checks of the API level.
+# Hence, it is safe to suppress Proguard's warnings.
+-dontwarn android.media.AudioAttributes$Builder
+
+# When built for Android API level < 33, Proguard warns that it can't find
+# android.adservices.measurement.MeasurementManager (since it was added only
+# in API level 33). But, all its usages are guarded by runtime checks of the
+# API level. Hence, it is safe to suppress Proguard's warnings.
+-dontwarn android.adservices.measurement.MeasurementManager
+
+# When built for Android API level < 33, Proguard warns that it can't find
+# javax.lang.model.element.Modifier (since it was added only in API level 33).
+# But, all its usages are guarded by runtime checks of the API level. Hence, it
+# is safe to suppress Proguard's warnings.
+-dontwarn javax.lang.model.element.Modifier
+
+# Keep the androidx.webkit.ProfileStore interface. We reference some methods
+# via reflection to work around a desugaring issue.
+-keep interface androidx.webkit.ProfileStore {
+  *;
+}
+
+-keep interface androidx.webkit.ProfileStore$-CC {
+  *;
+}
+
+# These are checked at runtime for whether they exist, so it is fine if the API level doesn't include these.
+-dontwarn android.content.pm.ApkChecksum
+-dontwarn android.content.pm.PackageManager$OnChecksumsReadyListener
+# Only for the requestChecksums method, but sadly -dontwarn can't take just a single method.
+-dontwarn android.content.pm.PackageManager
+
+# We keep all fields for every generated proto file as the runtime uses
+# reflection over them that ProGuard cannot detect. Without this keep
+# rule, fields may be removed that would cause runtime failures.
+-keepclassmembers class * extends com.google.android.gms.internal.ads.zzibr {
+  <fields>;
+}
+
+# Auto-generated proguard rule(s) with obfuscated symbol
+-dontwarn com.google.android.gms.ads.internal.util.zzx
+
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\968761a6b77c918a5b0c35f79c77a21f\transformed\jetified-play-services-ads-24.9.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\301da7669b0abe167033646f5ec6a4f4\transformed\jetified-play-services-cronet-18.0.1\proguard.txt
+# Keep all of Cronet API as it's used by the Cronet module.
+-keep public class org.chromium.net.* {
+    !private *;
+    *;
+}
+
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\301da7669b0abe167033646f5ec6a4f4\transformed\jetified-play-services-cronet-18.0.1\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\892a10dce4804ea6de0ebfe10dfab8f1\transformed\jetified-play-services-measurement-22.4.0\proguard.txt
+# We keep all fields for every generated proto file as the runtime uses
+# reflection over them that ProGuard cannot detect. Without this keep
+# rule, fields may be removed that would cause runtime failures.
+-keepclassmembers class * extends com.google.android.gms.internal.measurement.zzmd {
+  <fields>;
+}
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\892a10dce4804ea6de0ebfe10dfab8f1\transformed\jetified-play-services-measurement-22.4.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\9a12f77a7e8282bb7f3f2d177e852b78\transformed\jetified-play-services-measurement-sdk-22.4.0\proguard.txt
+# We keep all fields for every generated proto file as the runtime uses
+# reflection over them that ProGuard cannot detect. Without this keep
+# rule, fields may be removed that would cause runtime failures.
+-keepclassmembers class * extends com.google.android.gms.internal.measurement.zzmd {
+  <fields>;
+}
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\9a12f77a7e8282bb7f3f2d177e852b78\transformed\jetified-play-services-measurement-sdk-22.4.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\7349c55178457fd08d1254d72a57d272\transformed\jetified-play-services-measurement-impl-22.4.0\proguard.txt
+# We keep all fields for every generated proto file as the runtime uses
+# reflection over them that ProGuard cannot detect. Without this keep
+# rule, fields may be removed that would cause runtime failures.
+-keepclassmembers class * extends com.google.android.gms.internal.measurement.zzmd {
+  <fields>;
+}
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\7349c55178457fd08d1254d72a57d272\transformed\jetified-play-services-measurement-impl-22.4.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\39a4616a4883eb93079c1069154a728d\transformed\jetified-play-services-auth-base-18.0.4\proguard.txt
+# We keep all fields for every generated proto file as the runtime uses
+# reflection over them that ProGuard cannot detect. Without this keep
+# rule, fields may be removed that would cause runtime failures.
+-keepclassmembers class * extends com.google.android.gms.internal.auth.zzeu {
+  <fields>;
+}
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\39a4616a4883eb93079c1069154a728d\transformed\jetified-play-services-auth-base-18.0.4\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\d255a3e36c693bbb6620ba38328d358e\transformed\jetified-play-services-fido-20.0.1\proguard.txt
+# Methods enable and disable in this class are complained as unresolved
+# references, but they are system APIs and are not used by Fido client apps.
+-dontwarn android.nfc.NfcAdapter
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\d255a3e36c693bbb6620ba38328d358e\transformed\jetified-play-services-fido-20.0.1\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\35b3047752f4cb7a758b46b30f75b862\transformed\jetified-play-services-base-18.5.0\proguard.txt
+# b/35135904 Ensure that proguard will not strip the mResultGuardian.
+-keepclassmembers class com.google.android.gms.common.api.internal.BasePendingResult {
+  com.google.android.gms.common.api.internal.BasePendingResult$ReleasableResultGuardian mResultGuardian;
+}
+
+
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\35b3047752f4cb7a758b46b30f75b862\transformed\jetified-play-services-base-18.5.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\2519c309d34174c00e814662d8881c86\transformed\jetified-play-services-measurement-api-22.4.0\proguard.txt
+# Can be removed once we pull in a dependency on firebase-common that includes
+# https://github.com/firebase/firebase-android-sdk/pull/1472/commits/856f1ca1151cdd88679bbc778892f23dfa34fc06#diff-a2ed34b5a38b4c6c686b09e54865eb48
+-dontwarn com.google.auto.value.AutoValue
+-dontwarn com.google.auto.value.AutoValue$Builder
+
+# We keep all fields for every generated proto file as the runtime uses
+# reflection over them that ProGuard cannot detect. Without this keep
+# rule, fields may be removed that would cause runtime failures.
+-keepclassmembers class * extends com.google.android.gms.internal.measurement.zzmd {
+  <fields>;
+}
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\2519c309d34174c00e814662d8881c86\transformed\jetified-play-services-measurement-api-22.4.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\9fb9c9b06adbaac043655cded786fde5\transformed\jetified-facebook-adapter-6.21.0.0\proguard.txt
+# Add project specific ProGuard rules here.
+# By default, the flags in this file are appended to flags specified
+# in /Users/basil/Library/Android/sdk/tools/proguard/proguard-android.txt
+# You can edit the include path and order by changing the proguardFiles
+# directive in build.gradle.
+#
+# For more details, see
+#   http://developer.android.com/guide/developing/tools/proguard.html
+
+# Add any project specific keep options here:
+
+# If your project uses WebView with JS, uncomment the following
+# and specify the fully qualified class name to the JavaScript interface
+# class:
+#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
+#   public *;
+#}
+
+-keep class androidx.recyclerview.widget.RecyclerView { *; }
+-keep class androidx.appcompat.app.AppCompatActivity { *; }
+-keep class com.facebook.ads.BuildConfig { *; }
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\9fb9c9b06adbaac043655cded786fde5\transformed\jetified-facebook-adapter-6.21.0.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\3aef284963946a2da6e9bf9d23c27f3e\transformed\jetified-audience-network-sdk-6.21.0\proguard.txt
+# Proguard configurations in this file get packaged up in the AAR file and
+# merged with the application proguard rules.
+# For Dynamically Loaded library we want to keep all public classes, so that they are
+# available from internal classes.
+-dontwarn com.facebook.ads.internal.**
+-keeppackagenames com.facebook.*
+-keep public class com.facebook.ads.** {
+   public protected *;
+}
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\3aef284963946a2da6e9bf9d23c27f3e\transformed\jetified-audience-network-sdk-6.21.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\feb5a3e24e2f9732c9b245cb1d14a680\transformed\jetified-firebase-common-21.0.0\proguard.txt
+-dontwarn com.google.firebase.platforminfo.KotlinDetector
+-dontwarn com.google.auto.value.AutoValue
+-dontwarn com.google.auto.value.AutoValue$Builder
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\feb5a3e24e2f9732c9b245cb1d14a680\transformed\jetified-firebase-common-21.0.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\f05f79e49e4d48c65b71448bb3b252b3\transformed\jetified-play-services-ads-api-24.9.0\proguard.txt
+# Keep implementations of the AdMob mediation adapter interfaces. Adapters for
+# third party ad networks implement these interfaces and are invoked by the
+# AdMob SDK via reflection.
+
+-keep class * implements com.google.android.gms.ads.mediation.MediationAdapter {
+  public *;
+}
+-keep class * implements com.google.ads.mediation.MediationAdapter {
+  public *;
+}
+-keep class * implements com.google.android.gms.ads.mediation.customevent.CustomEvent {
+  public *;
+}
+-keep class * implements com.google.ads.mediation.customevent.CustomEvent {
+  public *;
+}
+-keep class * extends com.google.android.gms.ads.mediation.MediationAdNetworkAdapter {
+  public *;
+}
+-keep class * extends com.google.android.gms.ads.mediation.Adapter {
+  public *;
+}
+
+# Keep classes used for offline ads created by reflection. WorkManagerUtil is
+# created reflectively by callers within GMSCore and OfflineNotificationPoster
+# is created reflectively by WorkManager.
+-keep class com.google.android.gms.ads.internal.util.WorkManagerUtil {
+  public *;
+}
+-keep class com.google.android.gms.ads.internal.offline.buffering.OfflineNotificationPoster {
+  public *;
+}
+-keep class com.google.android.gms.ads.internal.offline.buffering.OfflinePingSender {
+  public *;
+}
+
+# Keeps the entry for full SDK to access via reflection.
+-keep class com.google.android.gms.ads.internal.client.LiteSdkInfo {
+  public *;
+}
+
+# Keeps the entry for access via reflection.
+-keep class com.google.android.gms.ads.MobileAds {
+  private void setPlugin(java.lang.String);
+  private void stop();
+}
+
+# Keep recordEvent API for Immersive SDK to access via reflection.
+-keep class com.google.android.gms.ads.nativead.NativeAd {
+  protected abstract void recordEvent(android.os.Bundle);
+}
+
+# Keep AdapterSettings class and its members.
+-keep class com.google.android.gms.ads.internal.adaptersettings.AdapterSettings {
+  *;
+}
+
+# We keep all fields for every generated proto file as the runtime uses
+# reflection over them that ProGuard cannot detect. Without this keep
+# rule, fields may be removed that would cause runtime failures.
+-keepclassmembers class * extends com.google.android.gms.internal.ads.zzibr {
+  <fields>;
+}
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\f05f79e49e4d48c65b71448bb3b252b3\transformed\jetified-play-services-ads-api-24.9.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\28b97d536b28c10c1142e6f939deb542\transformed\jetified-moloco-android-client-metrics-4.4.0\proguard.txt
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\28b97d536b28c10c1142e6f939deb542\transformed\jetified-moloco-android-client-metrics-4.4.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\39979736969890e5c5ad81e98b0fdb79\transformed\coordinatorlayout-1.1.0\proguard.txt
+# Copyright (C) 2016 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# CoordinatorLayout resolves the behaviors of its child components with reflection.
+-keep public class * extends androidx.coordinatorlayout.widget.CoordinatorLayout$Behavior {
+    public <init>(android.content.Context, android.util.AttributeSet);
+    public <init>();
+}
+
+# Make sure we keep annotations for CoordinatorLayout's DefaultBehavior and ViewPager's DecorView
+-keepattributes *Annotation*
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\39979736969890e5c5ad81e98b0fdb79\transformed\coordinatorlayout-1.1.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\fd1e86d0cd0815bd14ddeb37bd775a1c\transformed\transition-1.5.0\proguard.txt
+# Copyright (C) 2017 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# Keep a field in transition that is used to keep a reference to weakly-referenced object
+-keepclassmembers class androidx.transition.ChangeBounds$* extends android.animation.AnimatorListenerAdapter {
+  androidx.transition.ChangeBounds$ViewBounds mViewBounds;
+}
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\fd1e86d0cd0815bd14ddeb37bd775a1c\transformed\transition-1.5.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\9670c9cebe98384e42d80f5fcddfce09\transformed\vectordrawable-animated-1.1.0\proguard.txt
+# Copyright (C) 2016 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# keep setters in VectorDrawables so that animations can still work.
+-keepclassmembers class androidx.vectordrawable.graphics.drawable.VectorDrawableCompat$* {
+   void set*(***);
+   *** get*();
+}
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\9670c9cebe98384e42d80f5fcddfce09\transformed\vectordrawable-animated-1.1.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\87c9cd6003510b31f556cf4d0f594b17\transformed\jetified-exoplayer-core-2.18.7\proguard.txt
+# Proguard rules specific to the core module.
+
+# Constructors accessed via reflection in DefaultRenderersFactory
+-dontnote com.google.android.exoplayer2.ext.vp9.LibvpxVideoRenderer
+-keepclassmembers class com.google.android.exoplayer2.ext.vp9.LibvpxVideoRenderer {
+  <init>(long, android.os.Handler, com.google.android.exoplayer2.video.VideoRendererEventListener, int);
+}
+-dontnote com.google.android.exoplayer2.ext.av1.Libgav1VideoRenderer
+-keepclassmembers class com.google.android.exoplayer2.ext.av1.Libgav1VideoRenderer {
+  <init>(long, android.os.Handler, com.google.android.exoplayer2.video.VideoRendererEventListener, int);
+}
+-dontnote com.google.android.exoplayer2.ext.opus.LibopusAudioRenderer
+-keepclassmembers class com.google.android.exoplayer2.ext.opus.LibopusAudioRenderer {
+  <init>(android.os.Handler, com.google.android.exoplayer2.audio.AudioRendererEventListener, com.google.android.exoplayer2.audio.AudioSink);
+}
+-dontnote com.google.android.exoplayer2.ext.flac.LibflacAudioRenderer
+-keepclassmembers class com.google.android.exoplayer2.ext.flac.LibflacAudioRenderer {
+  <init>(android.os.Handler, com.google.android.exoplayer2.audio.AudioRendererEventListener, com.google.android.exoplayer2.audio.AudioSink);
+}
+-dontnote com.google.android.exoplayer2.ext.ffmpeg.FfmpegAudioRenderer
+-keepclassmembers class com.google.android.exoplayer2.ext.ffmpeg.FfmpegAudioRenderer {
+  <init>(android.os.Handler, com.google.android.exoplayer2.audio.AudioRendererEventListener, com.google.android.exoplayer2.audio.AudioSink);
+}
+
+# Constructors accessed via reflection in DefaultDownloaderFactory
+-dontnote com.google.android.exoplayer2.source.dash.offline.DashDownloader
+-keepclassmembers class com.google.android.exoplayer2.source.dash.offline.DashDownloader {
+  <init>(com.google.android.exoplayer2.MediaItem, com.google.android.exoplayer2.upstream.cache.CacheDataSource$Factory, java.util.concurrent.Executor);
+}
+-dontnote com.google.android.exoplayer2.source.hls.offline.HlsDownloader
+-keepclassmembers class com.google.android.exoplayer2.source.hls.offline.HlsDownloader {
+  <init>(com.google.android.exoplayer2.MediaItem, com.google.android.exoplayer2.upstream.cache.CacheDataSource$Factory, java.util.concurrent.Executor);
+}
+-dontnote com.google.android.exoplayer2.source.smoothstreaming.offline.SsDownloader
+-keepclassmembers class com.google.android.exoplayer2.source.smoothstreaming.offline.SsDownloader {
+  <init>(com.google.android.exoplayer2.MediaItem, com.google.android.exoplayer2.upstream.cache.CacheDataSource$Factory, java.util.concurrent.Executor);
+}
+
+# Constructors accessed via reflection in DefaultMediaSourceFactory
+-dontnote com.google.android.exoplayer2.source.dash.DashMediaSource$Factory
+-keepclasseswithmembers class com.google.android.exoplayer2.source.dash.DashMediaSource$Factory {
+  <init>(com.google.android.exoplayer2.upstream.DataSource$Factory);
+}
+-dontnote com.google.android.exoplayer2.source.hls.HlsMediaSource$Factory
+-keepclasseswithmembers class com.google.android.exoplayer2.source.hls.HlsMediaSource$Factory {
+  <init>(com.google.android.exoplayer2.upstream.DataSource$Factory);
+}
+-dontnote com.google.android.exoplayer2.source.smoothstreaming.SsMediaSource$Factory
+-keepclasseswithmembers class com.google.android.exoplayer2.source.smoothstreaming.SsMediaSource$Factory {
+  <init>(com.google.android.exoplayer2.upstream.DataSource$Factory);
+}
+-dontnote com.google.android.exoplayer2.source.rtsp.RtspMediaSource$Factory
+-keepclasseswithmembers class com.google.android.exoplayer2.source.rtsp.RtspMediaSource$Factory {
+  <init>();
+}
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\87c9cd6003510b31f556cf4d0f594b17\transformed\jetified-exoplayer-core-2.18.7\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\a40d5b6cb83f2d3e1d1b3a594100fcba\transformed\webkit-1.12.1\proguard.txt
+# Copyright 2018 The Chromium Authors
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+# We need to avoid obfuscating the support library boundary interface because
+# this API is shared with the Android Support Library.
+# Note that we only 'keep' the package org.chromium.support_lib_boundary itself,
+# any sub-packages of that package can still be obfuscated.
+-keep public class org.chromium.support_lib_boundary.* { public *; }
+
+# Copyright (C) 2018 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# Prevent WebViewClientCompat from being renamed, since chromium depends on this name.
+-keepnames public class androidx.webkit.WebViewClientCompat
+
+# Prevent ProcessGlobalConfig and member sProcessGlobalConfig from being renamed, since chromium
+# depends on this name.
+-keepnames public class androidx.webkit.ProcessGlobalConfig {
+    private static final *** sProcessGlobalConfig;
+}
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\a40d5b6cb83f2d3e1d1b3a594100fcba\transformed\webkit-1.12.1\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\89bceb69014e55426380a2c58aa0e5e8\transformed\media-1.7.0\proguard.txt
+# Copyright (C) 2017 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# Prevent Parcelable objects from being removed or renamed.
+-keep class android.support.v4.media.** implements android.os.Parcelable {
+    public static final android.os.Parcelable$Creator *;
+}
+
+# Prevent Parcelable objects from being removed or renamed.
+-keep class androidx.media.** implements android.os.Parcelable {
+    public static final android.os.Parcelable$Creator *;
+}
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\89bceb69014e55426380a2c58aa0e5e8\transformed\media-1.7.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\f83c5ae2d9fc07c4afa31768fde3f6f5\transformed\work-runtime-2.8.1\proguard.txt
+-keep class * extends androidx.work.Worker
+-keep class * extends androidx.work.InputMerger
+# Keep all constructors on ListenableWorker, Worker
+-keep public class * extends androidx.work.ListenableWorker {
+    public <init>(...);
+}
+# We need to keep WorkerParameters for the ListenableWorker constructor
+-keep class androidx.work.WorkerParameters
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\f83c5ae2d9fc07c4afa31768fde3f6f5\transformed\work-runtime-2.8.1\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\bf197a9b986a7d0ca5681f99b1a127ce\transformed\core-1.13.1\proguard.txt
+# Never inline methods, but allow shrinking and obfuscation.
+-keepclassmembernames,allowobfuscation,allowshrinking class androidx.core.view.ViewCompat$Api* {
+  <methods>;
+}
+-keepclassmembernames,allowobfuscation,allowshrinking class androidx.core.view.WindowInsetsCompat$*Impl* {
+  <methods>;
+}
+-keepclassmembernames,allowobfuscation,allowshrinking class androidx.core.app.NotificationCompat$*$Api*Impl {
+  <methods>;
+}
+-keepclassmembernames,allowobfuscation,allowshrinking class androidx.core.os.UserHandleCompat$Api*Impl {
+  <methods>;
+}
+-keepclassmembernames,allowobfuscation,allowshrinking class androidx.core.widget.EdgeEffectCompat$Api*Impl {
+  <methods>;
+}
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\bf197a9b986a7d0ca5681f99b1a127ce\transformed\core-1.13.1\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\68b46b5ce37be0020231d32d755535f6\transformed\lifecycle-viewmodel-2.6.2\proguard.txt
+-keepclassmembers,allowobfuscation class * extends androidx.lifecycle.ViewModel {
+    <init>();
+}
+
+-keepclassmembers,allowobfuscation class * extends androidx.lifecycle.AndroidViewModel {
+    <init>(android.app.Application);
+}
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\68b46b5ce37be0020231d32d755535f6\transformed\lifecycle-viewmodel-2.6.2\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\3e6686bcd7eb97a2a915570ec51ae4fb\transformed\jetified-lifecycle-viewmodel-savedstate-2.6.2\proguard.txt
+-keepclassmembers,allowobfuscation class * extends androidx.lifecycle.ViewModel {
+    <init>(androidx.lifecycle.SavedStateHandle);
+}
+
+-keepclassmembers,allowobfuscation class * extends androidx.lifecycle.AndroidViewModel {
+    <init>(android.app.Application,androidx.lifecycle.SavedStateHandle);
+}
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\3e6686bcd7eb97a2a915570ec51ae4fb\transformed\jetified-lifecycle-viewmodel-savedstate-2.6.2\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\ac8bd24d278297d95be6b6b056e8888d\transformed\jetified-savedstate-1.2.1\proguard.txt
+# Copyright (C) 2019 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+-keepclassmembers,allowobfuscation class * implements androidx.savedstate.SavedStateRegistry$AutoRecreated {
+    <init>();
+}
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\ac8bd24d278297d95be6b6b056e8888d\transformed\jetified-savedstate-1.2.1\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\ed6306a645ff078f2c92f2abce37f091\transformed\lifecycle-runtime-2.6.2\proguard.txt
+-keepattributes AnnotationDefault,
+                RuntimeVisibleAnnotations,
+                RuntimeVisibleParameterAnnotations,
+                RuntimeVisibleTypeAnnotations
+
+-keepclassmembers enum androidx.lifecycle.Lifecycle$Event {
+    <fields>;
+}
+
+-keep !interface * implements androidx.lifecycle.LifecycleObserver {
+}
+
+-keep class * implements androidx.lifecycle.GeneratedAdapter {
+    <init>(...);
+}
+
+-keepclassmembers class ** {
+    @androidx.lifecycle.OnLifecycleEvent *;
+}
+
+# this rule is need to work properly when app is compiled with api 28, see b/142778206
+# Also this rule prevents registerIn from being inlined.
+-keepclassmembers class androidx.lifecycle.ReportFragment$LifecycleCallbacks { *; }
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\ed6306a645ff078f2c92f2abce37f091\transformed\lifecycle-runtime-2.6.2\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\66bea5ba3f17ec872b5f5d208b74adf3\transformed\jetified-lifecycle-process-2.6.2\proguard.txt
+# this rule is need to work properly when app is compiled with api 28, see b/142778206
+-keepclassmembers class * extends androidx.lifecycle.EmptyActivityLifecycleCallbacks { *; }
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\66bea5ba3f17ec872b5f5d208b74adf3\transformed\jetified-lifecycle-process-2.6.2\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\15be60dd293ebd3153f38dcdb08fc583\transformed\jetified-ui-1.2.1\proguard.txt
+# Copyright (C) 2020 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# We supply these as stubs and are able to link to them at runtime
+# because they are hidden public classes in Android. We don't want
+# R8 to complain about them not being there during optimization.
+-dontwarn android.view.RenderNode
+-dontwarn android.view.DisplayListCanvas
+
+-keepclassmembers class androidx.compose.ui.platform.ViewLayerContainer {
+    protected void dispatchGetDisplayList();
+}
+
+-keepclassmembers class androidx.compose.ui.platform.AndroidComposeView {
+    android.view.View findViewByAccessibilityIdTraversal(int);
+}
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\15be60dd293ebd3153f38dcdb08fc583\transformed\jetified-ui-1.2.1\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\3f60c3a5359a2e5a026218d58618e78a\transformed\jetified-analytics-3.5.1\proguard.txt
+# To avoid re-obfuscation
+-keep class io.bidmachine.analytics.** { *; }
+
+-dontwarn com.applovin.**
+-dontwarn com.ironsource.**
+
+# BidMachine SDK fix proguard rules
+# Kotlin enum ExceptionInInitializerError on gradle plugin 4.x.x
+-keepclassmembers class **$WhenMappings {
+    <fields>;
+}
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\3f60c3a5359a2e5a026218d58618e78a\transformed\jetified-analytics-3.5.1\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\e67030f55b0be11cd748ca59af80147a\transformed\jetified-util-3.5.1\proguard.txt
+
+# BidMachine SDK fix proguard rules
+# Kotlin enum ExceptionInInitializerError on gradle plugin 4.x.x
+-keepclassmembers class **$WhenMappings {
+    <fields>;
+}
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\e67030f55b0be11cd748ca59af80147a\transformed\jetified-util-3.5.1\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\284ba1c4b971c1ffa12f685804a106c2\transformed\jetified-runtime-1.2.1\proguard.txt
+-assumenosideeffects public class androidx.compose.runtime.ComposerKt {
+    void sourceInformation(androidx.compose.runtime.Composer,java.lang.String);
+    void sourceInformationMarkerStart(androidx.compose.runtime.Composer,int,java.lang.String);
+    void sourceInformationMarkerEnd(androidx.compose.runtime.Composer);
+}
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\284ba1c4b971c1ffa12f685804a106c2\transformed\jetified-runtime-1.2.1\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\0cf57bd53e04e202a6d7c3a2e321c510\transformed\rules\lib\META-INF\com.android.tools\r8-from-1.6.0\coroutines.pro
+# Allow R8 to optimize away the FastServiceLoader.
+# Together with ServiceLoader optimization in R8
+# this results in direct instantiation when loading Dispatchers.Main
+-assumenosideeffects class kotlinx.coroutines.internal.MainDispatcherLoader {
+    boolean FAST_SERVICE_LOADER_ENABLED return false;
+}
+
+-assumenosideeffects class kotlinx.coroutines.internal.FastServiceLoaderKt {
+    boolean ANDROID_DETECTED return true;
+}
+
+# Disable support for "Missing Main Dispatcher", since we always have Android main dispatcher
+-assumenosideeffects class kotlinx.coroutines.internal.MainDispatchersKt {
+    boolean SUPPORT_MISSING return false;
+}
+
+# Statically turn off all debugging facilities and assertions
+-assumenosideeffects class kotlinx.coroutines.DebugKt {
+    boolean getASSERTIONS_ENABLED() return false;
+    boolean getDEBUG() return false;
+    boolean getRECOVER_STACK_TRACES() return false;
+}
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\0cf57bd53e04e202a6d7c3a2e321c510\transformed\rules\lib\META-INF\com.android.tools\r8-from-1.6.0\coroutines.pro
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\898e1bd6dcd8576968676e1636b6220a\transformed\rules\lib\META-INF\proguard\ktor.pro
+# Most of volatile fields are updated with AtomicFU and should not be mangled/removed
+-keepclassmembers class io.ktor.** {
+    volatile <fields>;
+}
+
+-keepclassmembernames class io.ktor.** {
+    volatile <fields>;
+}
+
+# client engines are loaded using ServiceLoader so we need to keep them
+-keep class io.ktor.client.engine.** implements io.ktor.client.HttpClientEngineContainer
+
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\898e1bd6dcd8576968676e1636b6220a\transformed\rules\lib\META-INF\proguard\ktor.pro
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\69a65af60fed5e01d627794d4675f709\transformed\rules\lib\META-INF\com.android.tools\r8\coroutines.pro
+# When editing this file, update the following files as well:
+# - META-INF/proguard/coroutines.pro
+# - META-INF/com.android.tools/proguard/coroutines.pro
+
+# Most of volatile fields are updated with AFU and should not be mangled
+-keepclassmembers class kotlinx.coroutines.** {
+    volatile <fields>;
+}
+
+# Same story for the standard library's SafeContinuation that also uses AtomicReferenceFieldUpdater
+-keepclassmembers class kotlin.coroutines.SafeContinuation {
+    volatile <fields>;
+}
+
+# These classes are only required by kotlinx.coroutines.debug.internal.AgentPremain, which is only loaded when
+# kotlinx-coroutines-core is used as a Java agent, so these are not needed in contexts where ProGuard is used.
+-dontwarn java.lang.instrument.ClassFileTransformer
+-dontwarn sun.misc.SignalHandler
+-dontwarn java.lang.instrument.Instrumentation
+-dontwarn sun.misc.Signal
+
+# Only used in `kotlinx.coroutines.internal.ExceptionsConstructor`.
+# The case when it is not available is hidden in a `try`-`catch`, as well as a check for Android.
+-dontwarn java.lang.ClassValue
+
+# An annotation used for build tooling, won't be directly accessed.
+-dontwarn org.codehaus.mojo.animal_sniffer.IgnoreJRERequirement
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\69a65af60fed5e01d627794d4675f709\transformed\rules\lib\META-INF\com.android.tools\r8\coroutines.pro
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\7e0268e934e8fff4a6082777273aac2e\transformed\jetified-play-services-tasks-18.2.0\proguard.txt
+
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\7e0268e934e8fff4a6082777273aac2e\transformed\jetified-play-services-tasks-18.2.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\10ec78d6e80416f7e3ee98444ee0c6d2\transformed\jetified-play-services-measurement-sdk-api-22.4.0\proguard.txt
+# We keep all fields for every generated proto file as the runtime uses
+# reflection over them that ProGuard cannot detect. Without this keep
+# rule, fields may be removed that would cause runtime failures.
+-keepclassmembers class * extends com.google.android.gms.internal.measurement.zzmd {
+  <fields>;
+}
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\10ec78d6e80416f7e3ee98444ee0c6d2\transformed\jetified-play-services-measurement-sdk-api-22.4.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\919708686afb2496047af82a230f751d\transformed\jetified-play-services-measurement-base-22.4.0\proguard.txt
+# We keep all fields for every generated proto file as the runtime uses
+# reflection over them that ProGuard cannot detect. Without this keep
+# rule, fields may be removed that would cause runtime failures.
+-keepclassmembers class * extends com.google.android.gms.internal.measurement.zzmd {
+  <fields>;
+}
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\919708686afb2496047af82a230f751d\transformed\jetified-play-services-measurement-base-22.4.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\0a2b9a083550ccc703864fb4af963f6f\transformed\jetified-play-services-basement-18.9.0\proguard.txt
+# Needed when building against pre-Marshmallow SDK.
+-dontwarn android.security.NetworkSecurityPolicy
+
+# Needed when building against Marshmallow SDK.
+-dontwarn android.app.Notification
+
+# Protobuf has references not on the Android boot classpath
+-dontwarn sun.misc.Unsafe
+-dontwarn libcore.io.Memory
+
+# Annotations used during internal SDK shrinking.
+-dontwarn com.google.android.apps.common.proguard.**
+
+# Annotations referenced by the SDK but whose definitions are contained in
+# non-required dependencies.
+-dontwarn javax.annotation.**
+-dontwarn org.checkerframework.**
+-dontwarn com.google.errorprone.annotations.**
+-dontwarn org.jspecify.annotations.NullMarked
+
+# Annotations no longer exist. Suppression prevents ProGuard failures in
+# SDKs which depend on earlier versions of play-services-basement.
+-dontwarn com.google.android.gms.common.util.VisibleForTesting
+
+# Proguard flags for consumers of the Google Play services SDK
+# https://developers.google.com/android/guides/setup#add_google_play_services_to_your_project
+
+# Keep SafeParcelable NULL value, needed for reflection by DowngradeableSafeParcel
+-keepclassmembers public class com.google.android.gms.common.internal.safeparcel.SafeParcelable {
+    public static final *** NULL;
+}
+
+# Needed for Parcelable/SafeParcelable classes & their creators to not get renamed, as they are
+# found via reflection.
+-keep class com.google.android.gms.common.internal.ReflectedParcelable
+-keepnames class * implements com.google.android.gms.common.internal.ReflectedParcelable
+-keepclassmembers class * implements android.os.Parcelable {
+  public static final *** CREATOR;
+}
+
+# Keep the classes/members we need for client functionality.
+-keep @interface android.support.annotation.Keep
+-keep @androidx.annotation.Keep class *
+-keepclasseswithmembers class * {
+  @androidx.annotation.Keep <fields>;
+}
+-keepclasseswithmembers class * {
+  @androidx.annotation.Keep <methods>;
+}
+
+# Keep androidX equivalent of above android.support to allow Jetification.
+-keep @interface androidx.annotation.Keep
+-keep @androidx.annotation.Keep class *
+-keepclasseswithmembers class * {
+  @androidx.annotation.Keep <fields>;
+}
+-keepclasseswithmembers class * {
+  @androidx.annotation.Keep <methods>;
+}
+
+# Keep the names of classes/members we need for client functionality.
+-keep @interface com.google.android.gms.common.annotation.KeepName
+-keepnames @com.google.android.gms.common.annotation.KeepName class *
+-keepclassmembernames class * {
+  @com.google.android.gms.common.annotation.KeepName *;
+}
+
+# Keep Dynamite API entry points
+-keep @interface com.google.android.gms.common.util.DynamiteApi
+-keep @com.google.android.gms.common.util.DynamiteApi public class * {
+  public <fields>;
+  public <methods>;
+}
+
+
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\0a2b9a083550ccc703864fb4af963f6f\transformed\jetified-play-services-basement-18.9.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\a3579efcc74848635c5293a8c162133a\transformed\fragment-1.5.4\proguard.txt
+# Copyright (C) 2020 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# The default FragmentFactory creates Fragment instances using reflection
+-if public class ** extends androidx.fragment.app.Fragment
+-keepclasseswithmembers,allowobfuscation public class <1> {
+    public <init>();
+}
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\a3579efcc74848635c5293a8c162133a\transformed\fragment-1.5.4\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\c004fa3848ce508f026474d6926cd58b\transformed\jetified-vungle-adapter-7.6.2.0\proguard.txt
+# Add project specific ProGuard rules here.
+# By default, the flags in this file are appended to flags specified
+# in /Users/basil/Library/Android/sdk/tools/proguard/proguard-android.txt
+# You can edit the include path and order by changing the proguardFiles
+# directive in build.gradle.
+#
+# For more details, see
+#   http://developer.android.com/guide/developing/tools/proguard.html
+
+# Add any project specific keep options here:
+
+# If your project uses WebView with JS, uncomment the following
+# and specify the fully qualified class name to the JavaScript interface
+# class:
+#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
+#   public *;
+#}
+
+# Vungle
+-keep class com.vungle.ads.** { *; }
+
+# Moat SDK
+-keep class com.moat.** { *; }
+-dontwarn com.moat.**
+
+# Okio
+-dontwarn org.codehaus.mojo.animal_sniffer.IgnoreJRERequirement
+
+# Retrofit
+-dontwarn okio.**
+-dontwarn retrofit2.Platform$Java8
+
+# Gson
+-keepattributes Signature
+-keepattributes *Annotation*
+-dontwarn sun.misc.**
+-keep class com.google.gson.examples.android.model.** { *; }
+-keep class * implements com.google.gson.TypeAdapterFactory
+-keep class * implements com.google.gson.JsonSerializer
+-keep class * implements com.google.gson.JsonDeserializer
+
+# Google Android Advertising ID
+-keep class com.google.android.gms.internal.** { *; }
+-dontwarn com.google.android.gms.ads.identifier.**
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\c004fa3848ce508f026474d6926cd58b\transformed\jetified-vungle-adapter-7.6.2.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\b3facb14edb24633cbbeb489bfef58bf\transformed\jetified-vungle-ads-7.6.2\proguard.txt
+# Add project specific ProGuard rules here.
+# You can control the set of applied configuration files using the
+# proguardFiles setting in build.gradle.
+#
+# For more details, see
+#   http://developer.android.com/guide/developing/tools/proguard.html
+
+# If your project uses WebView with JS, uncomment the following
+# and specify the fully qualified class name to the JavaScript interface
+# class:
+#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
+#   public *;
+#}
+
+# Uncomment this to preserve the line number information for
+# debugging stack traces.
+#-keepattributes SourceFile,LineNumberTable
+
+# If you keep the line number information, uncomment this to
+# hide the original source file name.
+#-renamesourcefileattribute SourceFile
+
+
+# Vungle
+-dontwarn com.vungle.ads.**
+-keepclassmembers class com.vungle.ads.** {
+   *;
+}
+
+
+# Google
+-keep class com.google.android.gms.** { *; }
+-dontwarn com.google.android.gms.**
+
+
+# START OkHttp + Okio
+# JSR 305 annotations are for embedding nullability information.
+-dontwarn javax.annotation.**
+
+# A resource is loaded with a relative path so the package of this class must be preserved.
+-adaptresourcefilenames okhttp3/internal/publicsuffix/PublicSuffixDatabase.gz
+
+# Animal Sniffer compileOnly dependency to ensure APIs are compatible with older versions of Java.
+-dontwarn org.codehaus.mojo.animal_sniffer.*
+
+# OkHttp platform used only on JVM and when Conscrypt and other security providers are available.
+-dontwarn okhttp3.internal.platform.**
+-dontwarn org.conscrypt.**
+-dontwarn org.bouncycastle.**
+-dontwarn org.openjsse.**
+
+# Animal Sniffer compileOnly dependency to ensure APIs are compatible with older versions of Java.
+-dontwarn org.codehaus.mojo.animal_sniffer.*
+
+# END OkHttp + Okio
+
+# START Protobuf
+-dontwarn com.google.protobuf.**
+-keepclassmembers class com.google.protobuf.** {
+  *;
+}
+-keep class com.vungle.ads.internal.protos.** extends com.google.protobuf.GeneratedMessageLite { *; }
+
+# END Protobuf
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\b3facb14edb24633cbbeb489bfef58bf\transformed\jetified-vungle-ads-7.6.2\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\c342a3c49a722d4d2ee1cb799e6b5f52\transformed\jetified-ironsource-adapter-9.2.0.0.0\proguard.txt
+# Add project specific ProGuard rules here.
+# By default, the flags in this file are appended to flags specified
+# in /Users/basil/Library/Android/sdk/tools/proguard/proguard-android.txt
+# You can edit the include path and order by changing the proguardFiles
+# directive in build.gradle.
+#
+# For more details, see
+#   http://developer.android.com/guide/developing/tools/proguard.html
+
+# Add any project specific keep options here:
+
+# If your project uses WebView with JS, uncomment the following
+# and specify the fully qualified class name to the JavaScript interface
+# class:
+#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
+#   public *;
+#}
+
+-keepclassmembers class com.ironsource.sdk.controller.IronSourceWebView$JSInterface {
+    public *;
+}
+-keepclassmembers class * implements android.os.Parcelable {
+    public static final android.os.Parcelable$Creator *;
+}
+-keep public class com.google.android.gms.ads.** {
+   public *;
+}
+-keep class com.ironsource.adapters.** { *;
+}
+-dontwarn com.ironsource.mediationsdk.**
+-dontwarn com.ironsource.adapters.**
+-dontwarn com.moat.**
+-keep class com.moat.** { public protected private *; }
+
+-keep class com.ironsource.mediationsdk.** { *; }
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\c342a3c49a722d4d2ee1cb799e6b5f52\transformed\jetified-ironsource-adapter-9.2.0.0.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\3dace068031d261045266a3dc2a5ded1\transformed\jetified-mediation-sdk-9.2.0\proguard.txt
+-keepclassmembers class * implements android.os.Parcelable {
+    public static final android.os.Parcelable$Creator *;
+}
+
+
+#unity
+-keep class com.ironsource.unity.androidbridge.** { *;}
+
+-keep class com.google.android.gms.ads.** {public *;}
+
+-keep class com.google.android.gms.appset.** { *; }
+-keep class com.google.android.gms.tasks.** { *; }
+
+#adapters
+-keep class com.ironsource.adapters.** { *; }
+
+#sdk
+-dontwarn com.ironsource.**
+-keep class com.ironsource.** { *; }
+-dontwarn com.unity3d.ironsourceads.**
+-keep class com.unity3d.ironsourceads.** { *;}
+-dontwarn com.unity3d.mediation.**
+-keep class com.unity3d.mediation.** { *;}
+
+#omid
+-dontwarn com.iab.omid.**
+-keep class com.iab.omid.** {*;}
+
+#javascript
+-keepattributes JavascriptInterface
+-keepclassmembers class * { @android.webkit.JavascriptInterface <methods>; }
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\3dace068031d261045266a3dc2a5ded1\transformed\jetified-mediation-sdk-9.2.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\469ca616e9ebe985d0c317257db330df\transformed\jetified-moloco-sdk-protobuf-4.4.0\proguard.txt
+## Protobuf START
+-keep class com.moloco.marvel**{*;}
+-keep class com.moloco.sdk.SdkBidRequest.**{*;}
+-keep class com.moloco.sdk.BidTokenResponse.**{*;}
+-keep class com.moloco.sdk.SDKInitResponse.**{*;}
+-keep class com.moloco.sdk.UserAdInteractionExt.**{*;}
+-keep class com.moloco.sdk.Configs.**{*;}
+
+# Skip runtime check for isOnAndroidDevice().
+# One line to make it easy to remove with sed.
+# Safe to default since proguard rules are only active on Android.
+-assumevalues class com.google.protobuf.Android { static boolean ASSUME_ANDROID return true; }
+
+-keepclassmembers class * extends com.google.protobuf.GeneratedMessageLite {
+  <fields>;
+}
+## Protobuf END
+
+# When publisher obfuscates us, we still want our classes to remain in our namespace.
+-keeppackagenames com.moloco**
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\469ca616e9ebe985d0c317257db330df\transformed\jetified-moloco-sdk-protobuf-4.4.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\a9464d237e9795f2f1b39fc886e88176\transformed\rules\lib\META-INF\proguard\moshi.pro
+# JSR 305 annotations are for embedding nullability information.
+-dontwarn javax.annotation.**
+
+-keepclasseswithmembers class * {
+    @com.squareup.moshi.* <methods>;
+}
+
+-keep @com.squareup.moshi.JsonQualifier @interface *
+
+# Enum field names are used by the integrated EnumJsonAdapter.
+# values() is synthesized by the Kotlin compiler and is used by EnumJsonAdapter indirectly
+# Annotate enums with @JsonClass(generateAdapter = false) to use them with Moshi.
+-keepclassmembers @com.squareup.moshi.JsonClass class * extends java.lang.Enum {
+    <fields>;
+    **[] values();
+}
+
+# Keep helper method to avoid R8 optimisation that would keep all Kotlin Metadata when unwanted
+-keepclassmembers class com.squareup.moshi.internal.Util {
+    private static java.lang.String getKotlinMetadataClassName();
+}
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\a9464d237e9795f2f1b39fc886e88176\transformed\rules\lib\META-INF\proguard\moshi.pro
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\cf0ee3afdb545ea1f0f7f8a5f97a9f7f\transformed\rules\lib\META-INF\proguard\retrofit2.pro
+# Retrofit does reflection on generic parameters. InnerClasses is required to use Signature and
+# EnclosingMethod is required to use InnerClasses.
+-keepattributes Signature, InnerClasses, EnclosingMethod
+
+# Retrofit does reflection on method and parameter annotations.
+-keepattributes RuntimeVisibleAnnotations, RuntimeVisibleParameterAnnotations
+
+# Retain service method parameters when optimizing.
+-keepclassmembers,allowshrinking,allowobfuscation interface * {
+    @retrofit2.http.* <methods>;
+}
+
+# Ignore annotation used for build tooling.
+-dontwarn org.codehaus.mojo.animal_sniffer.IgnoreJRERequirement
+
+# Ignore JSR 305 annotations for embedding nullability information.
+-dontwarn javax.annotation.**
+
+# Guarded by a NoClassDefFoundError try/catch and only used when on the classpath.
+-dontwarn kotlin.Unit
+
+# Top-level functions that can only be used by Kotlin.
+-dontwarn retrofit2.KotlinExtensions
+-dontwarn retrofit2.KotlinExtensions$*
+
+# With R8 full mode, it sees no subtypes of Retrofit interfaces since they are created with a Proxy
+# and replaces all potential values with null. Explicitly keeping the interfaces prevents this.
+-if interface * { @retrofit2.http.* <methods>; }
+-keep,allowobfuscation interface <1>
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\cf0ee3afdb545ea1f0f7f8a5f97a9f7f\transformed\rules\lib\META-INF\proguard\retrofit2.pro
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\6a036471210516d74c0713b6e6c31cec\transformed\rules\lib\META-INF\proguard\okhttp3.pro
+# JSR 305 annotations are for embedding nullability information.
+-dontwarn javax.annotation.**
+
+# A resource is loaded with a relative path so the package of this class must be preserved.
+-keepnames class okhttp3.internal.publicsuffix.PublicSuffixDatabase
+
+# Animal Sniffer compileOnly dependency to ensure APIs are compatible with older versions of Java.
+-dontwarn org.codehaus.mojo.animal_sniffer.*
+
+# OkHttp platform used only on JVM and when Conscrypt and other security providers are available.
+-dontwarn okhttp3.internal.platform.**
+-dontwarn org.conscrypt.**
+-dontwarn org.bouncycastle.**
+-dontwarn org.openjsse.**
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\6a036471210516d74c0713b6e6c31cec\transformed\rules\lib\META-INF\proguard\okhttp3.pro
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\73f8b2194a85f8db48a83237b077bce1\transformed\room-runtime-2.5.2\proguard.txt
+-keep class * extends androidx.room.RoomDatabase
+-dontwarn androidx.room.paging.**
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\73f8b2194a85f8db48a83237b077bce1\transformed\room-runtime-2.5.2\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\738e6f84b5ff6b376fb26cde32974a38\transformed\jetified-mmkv-1.3.1\proguard.txt
+# Keep all native methods, their classes and any classes in their descriptors
+-keepclasseswithmembers,includedescriptorclasses class com.tencent.mmkv.** {
+    native <methods>;
+    long nativeHandle;
+    private static *** onMMKVCRCCheckFail(***);
+    private static *** onMMKVFileLengthError(***);
+    private static *** mmkvLogImp(...);
+    private static *** onContentChangedByOuterProcess(***);
+}
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\738e6f84b5ff6b376fb26cde32974a38\transformed\jetified-mmkv-1.3.1\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\7327efb598fb289be25597736ce3d342\transformed\jetified-transport-backend-cct-3.1.9\proguard.txt
+-dontwarn com.google.auto.value.AutoValue
+-dontwarn com.google.auto.value.AutoValue$Builder
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\7327efb598fb289be25597736ce3d342\transformed\jetified-transport-backend-cct-3.1.9\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\cf19987bfdc71ccab3853e8241718581\transformed\jetified-transport-api-3.1.0\proguard.txt
+-dontwarn com.google.auto.value.AutoValue
+-dontwarn com.google.auto.value.AutoValue$Builder
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\cf19987bfdc71ccab3853e8241718581\transformed\jetified-transport-api-3.1.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\5cd0bbad94ec76f05de62359fd4e3779\transformed\jetified-firebase-components-18.0.0\proguard.txt
+-dontwarn com.google.firebase.components.Component$Instantiation
+-dontwarn com.google.firebase.components.Component$ComponentType
+
+-keep class * implements com.google.firebase.components.ComponentRegistrar
+-keep,allowshrinking interface com.google.firebase.components.ComponentRegistrar
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\5cd0bbad94ec76f05de62359fd4e3779\transformed\jetified-firebase-components-18.0.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\d6dc3645da3be0c829cf86f8df6ca290\transformed\jetified-firebase-encoders-json-18.0.0\proguard.txt
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\d6dc3645da3be0c829cf86f8df6ca290\transformed\jetified-firebase-encoders-json-18.0.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\fe6538a4484c8f39951faa4384fe3c08\transformed\jetified-startup-runtime-1.1.1\proguard.txt
+# It's important that we preserve initializer names, given they are used in the AndroidManifest.xml.
+-keepnames class * extends androidx.startup.Initializer
+
+# These Proguard rules ensures that ComponentInitializers are are neither shrunk nor obfuscated,
+# and are a part of the primary dex file. This is because they are discovered and instantiated
+# during application startup.
+-keep class * extends androidx.startup.Initializer {
+    # Keep the public no-argument constructor while allowing other methods to be optimized.
+    <init>();
+}
+
+-assumenosideeffects class androidx.startup.StartupLogger { public static <methods>; }
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\fe6538a4484c8f39951faa4384fe3c08\transformed\jetified-startup-runtime-1.1.1\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\97a71e5bba15184256644baa0448728d\transformed\versionedparcelable-1.1.1\proguard.txt
+-keep class * implements androidx.versionedparcelable.VersionedParcelable
+-keep public class android.support.**Parcelizer { *; }
+-keep public class androidx.**Parcelizer { *; }
+-keep public class androidx.versionedparcelable.ParcelImpl
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\97a71e5bba15184256644baa0448728d\transformed\versionedparcelable-1.1.1\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\4b520aa867436a82b733a457ed700d84\transformed\jetified-exoplayer-datasource-2.18.7\proguard.txt
+# Proguard rules specific to the DataSource module.
+
+# Constant folding for resource integers may mean that a resource passed to this method appears to be unused. Keep the method to prevent this from happening.
+-keepclassmembers class com.google.android.exoplayer2.upstream.RawResourceDataSource {
+  public static android.net.Uri buildRawResourceUri(int);
+}
+
+# Constructors accessed via reflection in DefaultDataSource
+-dontnote com.google.android.exoplayer2.ext.rtmp.RtmpDataSource
+-keepclassmembers class com.google.android.exoplayer2.ext.rtmp.RtmpDataSource {
+  <init>();
+}
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\4b520aa867436a82b733a457ed700d84\transformed\jetified-exoplayer-datasource-2.18.7\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\7b25a1b5f4773703fd33e4b38c8c7e4e\transformed\jetified-exoplayer-extractor-2.18.7\proguard.txt
+# Proguard rules specific to the extractor module.
+
+# Methods accessed via reflection in DefaultExtractorsFactory
+-dontnote com.google.android.exoplayer2.ext.flac.FlacExtractor
+-keepclassmembers class com.google.android.exoplayer2.ext.flac.FlacExtractor {
+  <init>(int);
+}
+-dontnote com.google.android.exoplayer2.ext.flac.FlacLibrary
+-keepclassmembers class com.google.android.exoplayer2.ext.flac.FlacLibrary {
+  public static boolean isAvailable();
+}
+
+# Don't warn about checkerframework and Kotlin annotations
+-dontwarn org.checkerframework.**
+-dontwarn kotlin.annotations.jvm.**
+-dontwarn javax.annotation.**
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\7b25a1b5f4773703fd33e4b38c8c7e4e\transformed\jetified-exoplayer-extractor-2.18.7\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\2af4a77b6f609a38ae765cce3cb313bb\transformed\jetified-exoplayer-common-2.18.7\proguard.txt
+# Proguard rules specific to the common module.
+
+# Don't warn about checkerframework and Kotlin annotations
+-dontwarn org.checkerframework.**
+-dontwarn kotlin.annotations.jvm.**
+-dontwarn javax.annotation.**
+
+# From https://github.com/google/guava/wiki/UsingProGuardWithGuava
+-dontwarn java.lang.ClassValue
+-dontwarn java.lang.SafeVarargs
+-dontwarn javax.lang.model.element.Modifier
+-dontwarn sun.misc.Unsafe
+
+# Don't warn about Guava's compile-only dependencies.
+# These lines are needed for ProGuard but not R8.
+-dontwarn com.google.errorprone.annotations.**
+-dontwarn com.google.j2objc.annotations.**
+-dontwarn org.codehaus.mojo.animal_sniffer.IgnoreJRERequirement
+
+# Workaround for https://issuetracker.google.com/issues/112297269
+# This is needed for ProGuard but not R8.
+-keepclassmembernames class com.google.common.base.Function { *; }
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\2af4a77b6f609a38ae765cce3cb313bb\transformed\jetified-exoplayer-common-2.18.7\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\9191041d611ed40475d752448366eb5f\transformed\rules\lib\META-INF\proguard\androidx-annotations.pro
+-keep,allowobfuscation @interface androidx.annotation.Keep
+-keep @androidx.annotation.Keep class * {*;}
+
+-keepclasseswithmembers class * {
+    @androidx.annotation.Keep <methods>;
+}
+
+-keepclasseswithmembers class * {
+    @androidx.annotation.Keep <fields>;
+}
+
+-keepclasseswithmembers class * {
+    @androidx.annotation.Keep <init>(...);
+}
+
+-keepclassmembers,allowobfuscation class * {
+  @androidx.annotation.DoNotInline <methods>;
+}
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\9191041d611ed40475d752448366eb5f\transformed\rules\lib\META-INF\proguard\androidx-annotations.pro
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\96315524e8a81bdc2084148722e1a654\transformed\rules\lib\META-INF\com.android.tools\r8\kotlinx-serialization-common.pro
+# Keep `Companion` object fields of serializable classes.
+# This avoids serializer lookup through `getDeclaredClasses` as done for named companion objects.
+-if @kotlinx.serialization.Serializable class **
+-keepclassmembers class <1> {
+    static <1>$Companion Companion;
+}
+
+# Keep `serializer()` on companion objects (both default and named) of serializable classes.
+-if @kotlinx.serialization.Serializable class ** {
+    static **$* *;
+}
+-keepclassmembers class <2>$<3> {
+    kotlinx.serialization.KSerializer serializer(...);
+}
+
+# Keep `INSTANCE.serializer()` of serializable objects.
+-if @kotlinx.serialization.Serializable class ** {
+    public static ** INSTANCE;
+}
+-keepclassmembers class <1> {
+    public static <1> INSTANCE;
+    kotlinx.serialization.KSerializer serializer(...);
+}
+
+# @Serializable and @Polymorphic are used at runtime for polymorphic serialization.
+-keepattributes RuntimeVisibleAnnotations,AnnotationDefault
+
+# Don't print notes about potential mistakes or omissions in the configuration for kotlinx-serialization classes
+# See also https://github.com/Kotlin/kotlinx.serialization/issues/1900
+-dontnote kotlinx.serialization.**
+
+# Serialization core uses `java.lang.ClassValue` for caching inside these specified classes.
+# If there is no `java.lang.ClassValue` (for example, in Android), then R8/ProGuard will print a warning.
+# However, since in this case they will not be used, we can disable these warnings
+-dontwarn kotlinx.serialization.internal.ClassValueReferences
+
+# disable optimisation for descriptor field because in some versions of ProGuard, optimization generates incorrect bytecode that causes a verification error
+# see https://github.com/Kotlin/kotlinx.serialization/issues/2719
+-keepclassmembers public class **$$serializer {
+    private ** descriptor;
+}
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\96315524e8a81bdc2084148722e1a654\transformed\rules\lib\META-INF\com.android.tools\r8\kotlinx-serialization-common.pro
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\96315524e8a81bdc2084148722e1a654\transformed\rules\lib\META-INF\com.android.tools\r8\kotlinx-serialization-r8.pro
+# Rule to save runtime annotations on serializable class.
+# If the R8 full mode is used, annotations are removed from classes-files.
+#
+# For the annotation serializer, it is necessary to read the `Serializable` annotation inside the serializer<T>() function - if it is present,
+# then `SealedClassSerializer` is used, if absent, then `PolymorphicSerializer'.
+#
+# When using R8 full mode, all interfaces will be serialized using `PolymorphicSerializer`.
+#
+# see https://github.com/Kotlin/kotlinx.serialization/issues/2050
+
+ -if @kotlinx.serialization.Serializable class **
+ -keep, allowshrinking, allowoptimization, allowobfuscation, allowaccessmodification class <1>
+
+
+# Rule to save INSTANCE field and serializer function for Kotlin serializable objects.
+#
+# R8 full mode works differently if the instance is not explicitly accessed in the code.
+#
+# see https://github.com/Kotlin/kotlinx.serialization/issues/2861
+# see https://issuetracker.google.com/issues/379996140
+
+-keepclassmembers @kotlinx.serialization.Serializable class ** {
+    public static ** INSTANCE;
+    kotlinx.serialization.KSerializer serializer(...);
+}
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\96315524e8a81bdc2084148722e1a654\transformed\rules\lib\META-INF\com.android.tools\r8\kotlinx-serialization-r8.pro
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\484a8f64d185f9c26f05554ee103a67c\transformed\jetified-bigoads-adapter-5.6.2.0\proguard.txt
+# Add project specific ProGuard rules here.
+# By default, the flags in this file are appended to flags specified
+# in /Users/basil/Library/Android/sdk/tools/proguard/proguard-android.txt
+# You can edit the include path and order by changing the proguardFiles
+# directive in build.gradle.
+#
+# For more details, see
+#   http://developer.android.com/guide/developing/tools/proguard.html
+
+# Add any project specific keep options here:
+
+# If your project uses WebView with JS, uncomment the following
+# and specify the fully qualified class name to the JavaScript interface
+# class:
+#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
+#   public *;
+#}
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\484a8f64d185f9c26f05554ee103a67c\transformed\jetified-bigoads-adapter-5.6.2.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\4d6d8c2a4bfcf70649174bed67d7ba23\transformed\jetified-fyber-adapter-8.4.1.0\proguard.txt
+# Add project specific ProGuard rules here.
+# By default, the flags in this file are appended to flags specified
+# in /Users/basil/Library/Android/sdk/tools/proguard/proguard-android.txt
+# You can edit the include path and order by changing the proguardFiles
+# directive in build.gradle.
+#
+# For more details, see
+#   http://developer.android.com/guide/developing/tools/proguard.html
+
+# Add any project specific keep options here:
+
+# If your project uses WebView with JS, uncomment the following
+# and specify the fully qualified class name to the JavaScript interface
+# class:
+#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
+#   public *;
+#}
+
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\4d6d8c2a4bfcf70649174bed67d7ba23\transformed\jetified-fyber-adapter-8.4.1.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\c39d44a168e057b108c696f74de0d083\transformed\jetified-mintegral-adapter-17.0.41.0\proguard.txt
+# Add project specific ProGuard rules here.
+# By default, the flags in this file are appended to flags specified
+# in /Users/basil/Library/Android/sdk/tools/proguard/proguard-android.txt
+# You can edit the include path and order by changing the proguardFiles
+# directive in build.gradle.
+#
+# For more details, see
+#   http://developer.android.com/guide/developing/tools/proguard.html
+
+# Add any project specific keep options here:
+
+# If your project uses WebView with JS, uncomment the following
+# and specify the fully qualified class name to the JavaScript interface
+# class:
+#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
+#   public *;
+#}
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\c39d44a168e057b108c696f74de0d083\transformed\jetified-mintegral-adapter-17.0.41.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\f0137c667122e7f53b8abfeb62692765\transformed\jetified-ogury-presage-adapter-6.2.0.0\proguard.txt
+# Add project specific ProGuard rules here.
+# By default, the flags in this file are appended to flags specified
+# in /Users/basil/Library/Android/sdk/tools/proguard/proguard-android.txt
+# You can edit the include path and order by changing the proguardFiles
+# directive in build.gradle.
+#
+# For more details, see
+#   http://developer.android.com/guide/developing/tools/proguard.html
+
+# Add any project specific keep options here:
+
+# If your project uses WebView with JS, uncomment the following
+# and specify the fully qualified class name to the JavaScript interface
+# class:
+#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
+#   public *;
+#}
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\f0137c667122e7f53b8abfeb62692765\transformed\jetified-ogury-presage-adapter-6.2.0.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\6944245a04ba09a615e073b717497e5a\transformed\jetified-adjust-android-5.4.1\proguard.txt
+-keep public class com.adjust.sdk.** { *; }
+-keep class com.adjust.sdk.DeviceInfo**
+-keepclassmembers class com.adjust.sdk.DeviceInfo** {*;}
+-keep class com.google.android.gms.common.ConnectionResult {
+    int SUCCESS;
+}
+-keep class com.google.android.gms.ads.identifier.AdvertisingIdClient {
+    com.google.android.gms.ads.identifier.AdvertisingIdClient$Info getAdvertisingIdInfo(android.content.Context);
+}
+-keep class com.google.android.gms.ads.identifier.AdvertisingIdClient$Info {
+    java.lang.String getId();
+    boolean isLimitAdTrackingEnabled();
+}
+-keep class dalvik.system.VMRuntime {
+    java.lang.String getRuntime();
+}
+-keep class android.os.Build {
+    java.lang.String[] SUPPORTED_ABIS;
+    java.lang.String CPU_ABI;
+}
+-keep class android.content.res.Configuration {
+    android.os.LocaleList getLocales();
+    java.util.Locale locale;
+}
+-keep class android.os.LocaleList {
+    java.util.Locale get(int);
+}
+-keep public class com.android.installreferrer.** { *; }
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\6944245a04ba09a615e073b717497e5a\transformed\jetified-adjust-android-5.4.1\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\d660df101994f24b1a3ed2be0214129a\transformed\jetified-unityAAr-release-2025-12-17_15-45-04\proguard.txt
+# -------------------------- 宿主调用的核心类：保留所有方法和内部对象 --------------------------
+# 1. GameConfig（保留整个类的所有内容）
+-keep public class com.andNative.unityaar.GameConfig {
+    *; # 保留所有字段、方法（包括静态/实例、公有/私有）
+}
+
+# 2. GameManager（保留整个类的所有内容）
+-keep public class com.andNative.unityaar.GameManager {
+    *; # 保留所有字段、方法、内部类
+}
+
+# 3. 回调接口 InteractionExitBack（保留所有方法）
+-keep public interface com.andNative.unityaar.bridge.callback.InteractionExitBack {
+    *; # 保留接口中的所有方法
+}
+
+# （若原代码依赖 BC 提供者，需添加；若已改用系统默认，可跳过）
+-keep class org.bouncycastle.** { *; }
+-keep class org.spongycastle.** { *; }
+-keep class com.madgag.spongycastle.** { *; }
+# 保留提供者的无参构造（反射实例化需要）
+-keepclassmembers class org.bouncycastle.jce.provider.BouncyCastleProvider {
+    public <init>();
+}
+
+# 将json需要进行反序列化的所有类都放到同一路径
+-keep class com.andNative.unityaar.global.network_server.setBaby.** { *; }
+-keep class com.andNative.unityaar.global.network_server.getBaby.** { *; }
+
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\d660df101994f24b1a3ed2be0214129a\transformed\jetified-unityAAr-release-2025-12-17_15-45-04\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\1784c2b9771726b10f1fe04921a389c7\transformed\jetified-unitylibrary-debug-2025-12-15_17-24-47\proguard.txt
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\1784c2b9771726b10f1fe04921a389c7\transformed\jetified-unitylibrary-debug-2025-12-15_17-24-47\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\b800419251b53e1284a621442fc22b90\transformed\jetified-bigo-ads-5.6.2\proguard.txt
+#-keep class sg.bigo.ads.api.core.BaseAdActivityImpl
+#-keepclassmembers class * extends sg.bigo.ads.api.core.BaseAdActivityImpl {
+#   <init>(...);
+#}
+-keep class sg.bigo.ads.** { *; }
+-dontwarn sg.bigo.ads.**
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\b800419251b53e1284a621442fc22b90\transformed\jetified-bigo-ads-5.6.2\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\a0a8b9af2fce4da7e14c9903de90564c\transformed\jetified-marketplace-sdk-8.4.1\proguard.txt
+##---------------Begin: proguard configuration for Inneractive SDK  ----------
+
+-keep class com.fyber.inneractive.sdk.** {*;}
+-dontwarn com.fyber.inneractive.sdk.**
+-keepclassmembers class com.fyber.inneractive.sdk.** {*;}
+-keepclassmembers class com.fyber.inneractive.sdk.rtb.nativead.** {*;}
+
+##---------------End: proguard configuration for Inneractive SDK  ----------
+
+
+##---------------Begin: proguard configuration for Google play services  ----------
+
+-dontwarn com.google.android.gms.**
+
+# for Google play services – general – based on Google's documentation
+-keep class * extends java.util.ListResourceBundle
+{ protected Object[][] getContents(); }
+-keep public class com.google.android.gms.common.internal.safeparcel.SafeParcelable
+{ public static final *** NULL; }
+-keepnames @com.google.android.gms.common.annotation.KeepName class *
+-keepclassmembernames class *
+{ @com.google.android.gms.common.annotation.KeepName *; }
+-keepnames class * implements android.os.Parcelable
+{ public static final ** CREATOR; }
+
+# for google play services, to support Inneractive’s reflection
+-keep class com.google.android.gms.common.GooglePlayServicesUtil
+{ int isGooglePlayServicesAvailable (android.content.Context); }
+
+-keep class com.google.android.gms.ads.identifier.AdvertisingIdClient
+{ static com.google.android.gms.ads.identifier.AdvertisingIdClient$Info getAdvertisingIdInfo(android.content.Context);}
+-keep class com.google.android.gms.ads.identifier.AdvertisingIdClient$Info
+{ *; }
+-keep class com.google.android.gms.common.GoogleApiAvailability
+{ static com.google.android.gms.common.GoogleApiAvailability getInstance(); int isGooglePlayServicesAvailable(android.content.Context);}
+
+##---------------End: proguard configuration for Google play services  ----------
+
+
+##---------------Begin: proguard configuration for Gson  ----------
+# Gson uses generic type information stored in a class file when working with fields. Proguard
+# removes such information by default, so configure it to keep all of it.
+-keepattributes Signature
+
+# For using GSON @Expose annotation
+-keepattributes *Annotation*
+
+# Gson specific classes
+-keep class sun.misc.Unsafe { *; }
+-keep class com.google.gson.stream.** { *; }
+
+# Application classes that will be serialized/deserialized over Gson
+-keep class com.google.gson.examples.android.model.** { *; }
+
+-keep class com.google.gson.Gson { *; }
+-keep class com.google.gson.GsonBuilder { *; }
+-keep class com.google.gson.FieldNamingStrategy { *; }
+
+##---------------End: proguard configuration for Gson  ----------
+
+##---------------Start: inneractive log removal -----------------
+
+-keepclasseswithmembernames class com.digitalturbine.ignite.cl.aidl.* {*;}
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\a0a8b9af2fce4da7e14c9903de90564c\transformed\jetified-marketplace-sdk-8.4.1\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\bfb51746271d97be866a11bfd9fca154\transformed\jetified-mbridge_android_sdk-17.0.41\proguard.txt
+-keepattributes Signature
+-keepattributes *Annotation*
+-keep class com.mbridge.** {*; }
+-keep interface com.mbridge.** {*; }
+-dontwarn com.mbridge.**
+-keepclassmembers class **.R$* { public static final int mbridge*; }
+
+-keep class com.mbridge.msdk.foundation.same.net.dns.MBDns{
+    *;
+}
+-keep public class com.mbridge.* extends androidx.** { *; }
+-keep public class androidx.viewpager.widget.PagerAdapter{
+*;
+}
+-keep public class androidx.viewpager.widget.ViewPager.OnPageChangeListener{
+*;
+}
+-keep interface androidx.annotation.IntDef{
+*;
+}
+-keep interface androidx.annotation.StringDef{
+*;
+}
+-keep interface androidx.annotation.Nullable{
+*;
+}
+-keep interface androidx.annotation.CheckResult{
+*;
+}
+-keep interface androidx.annotation.NonNull{
+*;
+}
+-keep public class androidx.fragment.app.Fragment{
+*;
+}
+-keep public class androidx.core.content.FileProvider{
+                                                     *;
+                                                     }
+-keep public class androidx.core.app.NotificationCompat{
+                                                       *;
+                                                       }
+-keep public class androidx.appcompat.widget.AppCompatImageView {
+                                                                *;
+                                                                }
+-keep public class androidx.recyclerview.*{
+                                          *;
+                                          }
+-keep class com.mbridge.msdk.foundation.tools.FastKV{
+    *;
+}
+
+-keep class com.mbridge.msdk.foundation.tools.FastKV$Builder{
+    *;
+}
+
+#
+
+
+-keep class com.mbridge.msdk.scheme.**{
+    *;
+}
+
+-keep class com.mbridge.msdk.foundation.same.DomainNameUtils{
+    *;
+}
+-keep class com.mbridge.msdk.newreward.player.** {*; }
+-keep interface com.mbridge.msdk.newreward.player.** {*;}
+
+# 保留 com.mbridge.apt_anotation 包中所有类和子包
+-keep class com.mbridge.apt_anotation.** { *; }
+
+# 保留 ReceiverAction 注解及其成员
+-keep @com.mbridge.apt_anotation.** class *
+-keepclassmembers class * {
+    @com.mbridge.apt_anotation.* *;
+}
+# 保留 com.mbridge.msdk.newreward.function.command.retention 包中所有类和子包
+-keep class com.mbridge.msdk.newreward.function.command.retention.**{*;}
+# 保留 ReportAnnotation 中定义的注解及其成员
+-keep @com.mbridge.msdk.newreward.function.command.retention.ReportAnnotation.* class *
+
+# 保留注解的所有成员，确保在混淆过程中不被移除
+-keepclassmembers class * {
+    @com.mbridge.msdk.newreward.function.command.retention.ReportAnnotation.** *;
+}
+# 保留注解类
+-keep @interface com.mbridge.msdk.newreward.function.command.retention.BridgeParameter
+
+# 保留带有特定注解的方法参数
+-keepclassmembers class * {
+    @com.mbridge.msdk.newreward.function.command.retention.BridgeParameter <methods>;
+}
+
+# 保留所有注解和方法参数名称
+-keepattributes *Annotation*
+-keepattributes RuntimeVisibleParameterAnnotations
+-keepattributes RuntimeInvisibleAnnotations
+-keepattributes RuntimeInvisibleParameterAnnotations
+
+# 如果需要在运行时获取注解的信息，保留注解的 RetentionPolicy
+-keepattributes RuntimeVisibleAnnotations
+-keepattributes AnnotationDefault
+
+######## 组件化的keep
+#确保组件可以被pipeline调用
+-keep public class * extends com.mbridge.msdk.config.component.base.BaseComponent
+
+#确保数据库可以创建和删除
+-keepclassmembers class com.mbridge.msdk.config.component.database.ComponentTablesSQL {
+    static final java.lang.String *;
+}
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\bfb51746271d97be866a11bfd9fca154\transformed\jetified-mbridge_android_sdk-17.0.41\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\e7c49b846e954b0051437a0066be88f0\transformed\jetified-ogury-sdk-6.2.0\proguard.txt
+-dontnote com.ogury.**
+-keep class com.ogury.** { *; }
+-keepclassmembers class com.ogury.** { *; }
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\e7c49b846e954b0051437a0066be88f0\transformed\jetified-ogury-sdk-6.2.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\a5c05b1952f591c7fc6ab71c4c00e0be\transformed\jetified-adjust-android-signature-3.47.0\proguard.txt
+-keeppackagenames com.adjust.sdk.sig
+-keep public class com.adjust.sdk.sig.** { *; }
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\a5c05b1952f591c7fc6ab71c4c00e0be\transformed\jetified-adjust-android-signature-3.47.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\a3247a686acfa34cf19685f90c81b17f\transformed\jetified-ads.networks.gam-3.5.1.3\proguard.txt
+-keep class com.google.android.gms.ads.** { *; }
+-dontwarn com.google.android.gms.ads.**
+# BidMachine
+-keep class * extends io.bidmachine.NetworkConfig
+-keep class * extends io.bidmachine.NetworkAdapter
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\a3247a686acfa34cf19685f90c81b17f\transformed\jetified-ads.networks.gam-3.5.1.3\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\accc8105d2d576f4bcda7e37f8a540ea\transformed\jetified-ads.networks.gam_dynamic-3.5.1.0\proguard.txt
+-keep class com.google.android.gms.ads.** { *; }
+-dontwarn com.google.android.gms.ads.**
+# BidMachine
+-keep class * extends io.bidmachine.NetworkConfig
+-keep class * extends io.bidmachine.NetworkAdapter
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\accc8105d2d576f4bcda7e37f8a540ea\transformed\jetified-ads.networks.gam_dynamic-3.5.1.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\7750b9369c23f901c16cf8b26faf640b\transformed\jetified-adquality-sdk-9.1.1\proguard.txt
+
+
+
+-dontwarn com.ironsource.adqualitysdk.sdk.**
+
+
+
+
+-keep public class com.ironsource.adqualitysdk.sdk.* {
+    public <fields>;    public <methods>;
+}
+
+-keep public class com.ironsource.adqualitysdk.sdk.unity.* {
+    public <fields>;    public <methods>;
+}
+
+# For AmazonAps integration
+-keep class com.amazon.device.ads.DtbThreadService {
+    static <fields>;    static <methods>;
+}
+
+-keep public interface  com.amazon.device.ads** {
+    <fields>;    <methods>;
+}
+
+# For AppLovin integration
+-keepclassmembers class com.applovin.sdk.AppLovinSdk {
+    static <fields>;    static <methods>;
+}
+
+-keep public interface  com.applovin.sdk** {
+    <fields>;    <methods>;
+}
+
+-keep public interface  com.applovin.adview** {
+    <fields>;    <methods>;
+}
+
+-keep public interface  com.applovin.mediation** {
+    <fields>;    <methods>;
+}
+
+-keep public interface  com.applovin.communicator** {
+    <fields>;    <methods>;
+}
+
+# For Bytedance integration
+-keep public interface  com.bytedance.sdk.openadsdk** {
+    <fields>;    <methods>;
+}
+
+# For Facebook integration
+-keepclassmembers class com.facebook.ads.internal.AdSdkVersion {
+    static <fields>;    static <methods>;
+}
+
+-keepclassmembers class com.facebook.ads.internal.settings.AdSdkVersion {
+    static <fields>;    static <methods>;
+}
+
+-keepclassmembers class com.facebook.ads.BuildConfig {
+    static <fields>;    static <methods>;
+}
+
+-keep public interface  com.facebook.ads** {
+    <fields>;    <methods>;
+}
+
+# For Fairbid
+-keep public interface  com.fyber.fairbid.ads.interstitial** {
+    <fields>;    <methods>;
+}
+
+-keep public interface  com.fyber.fairbid.ads.rewarded** {
+    <fields>;    <methods>;
+}
+
+-keep class com.fyber.offerwall.*
+
+# For Fivead
+-keep public interface  com.five_corp.ad** {
+    <fields>;    <methods>;
+}
+
+# For Fyber(Inneractive) integration
+-keep public interface  com.fyber.inneractive.sdk.external** {
+    <fields>;    <methods>;
+}
+
+-keep public interface  com.fyber.inneractive.sdk.activities** {
+    <fields>;    <methods>;
+}
+
+-keep public interface  com.fyber.inneractive.sdk.ui** {
+    <fields>;    <methods>;
+}
+
+# For HyprMX integration
+-keepclassmembers class com.hyprmx.android.sdk.utility.HyprMXProperties {
+    static <fields>;    static <methods>;
+}
+
+-keepclassmembers class com.hyprmx.android.BuildConfig {
+    static <fields>;    static <methods>;
+}
+
+-keep public interface  com.hyprmx.android.sdk.activity** {
+    <fields>;    <methods>;
+}
+
+-keep public interface  com.hyprmx.android.sdk.graphics** {
+    <fields>;    <methods>;
+}
+
+# For Inmobi integration
+-keep class com.inmobi.*
+
+-keep public interface  com.inmobi.ads.listeners** {
+    <fields>;    <methods>;
+}
+
+-keep public interface  com.inmobi.ads.InMobiInterstitial** {
+    <fields>;    <methods>;
+}
+
+-keep public interface  com.inmobi.ads.InMobiBanner** {
+    <fields>;    <methods>;
+}
+
+# For ironSource integration
+-keep public interface  com.ironsource.mediationsdk.impressionData.ImpressionDataListener {
+    <fields>;    <methods>;
+}
+
+# For Maio integration
+-keep public interface  jp.maio.sdk.android.MaioAdsListenerInterface {
+    <fields>;    <methods>;
+}
+
+# For Mintergral integration
+-keep public interface  com.mbridge.msdk.out** {
+    <fields>;    <methods>;
+}
+
+-keep public interface  com.mbridge.msdk.videocommon.listener** {
+    <fields>;    <methods>;
+}
+
+-keep public interface  com.mbridge.msdk.interstitialvideo.out** {
+    <fields>;    <methods>;
+}
+
+-keep public interface  com.mintegral.msdk.out** {
+    <fields>;    <methods>;
+}
+
+-keep public interface  com.mintegral.msdk.videocommon.listener** {
+    <fields>;    <methods>;
+}
+
+-keep public interface  com.mintegral.msdk.interstitialvideo.out** {
+    <fields>;    <methods>;
+}
+
+# For Moloco integration
+-keep public interface  com.moloco.sdk.publisher.** {
+    <fields>;    <methods>;
+}
+
+# For MyTarget integration
+-keep class com.my.target.** {
+    <fields>;    <methods>;
+}
+
+# For Ogury integration
+-keep public interface  io.presage.interstitial** {
+    <fields>;    <methods>;
+}
+
+-keep public interface  io.presage.interstitial.PresageInterstitialCallback {
+    <fields>;    <methods>;
+}
+
+# For Pubnative integration
+-keep public interface  net.pubnative.lite.sdk.interstitial.HyBidInterstitialAd** {
+    <fields>;    <methods>;
+}
+
+-keep public interface  net.pubnative.lite.sdk.rewarded.HyBidRewardedAd** {
+    <fields>;    <methods>;
+}
+
+-keep public interface  net.pubnative.lite.sdk.views.HyBidAdView** {
+    <fields>;    <methods>;
+}
+
+# For Smaato integration
+-keep public interface  com.smaato.sdk.interstitial** {
+    <fields>;    <methods>;
+}
+
+-keep public interface  com.smaato.sdk.video.vast** {
+    <fields>;    <methods>;
+}
+
+-keep public interface  com.smaato.sdk.banner.widget** {
+    <fields>;    <methods>;
+}
+
+-keep public interface  com.smaato.sdk.core.util** {
+    <fields>;    <methods>;
+}
+
+# For SuperAwesome integration
+-keep public interface  tv.superawesome.sdk.publisher.SAInterface {
+    <fields>;    <methods>;
+}
+
+-keep public interface  tv.superawesome.sdk.publisher.videoPlayer** {
+    <fields>;    <methods>;
+}
+
+# For Tapjoy integration
+-keep public interface  com.tapjoy.** {
+    <fields>;    <methods>;
+}
+
+# For Tencent integration
+-keep public interface  com.qq.e.ads.interstitial2** {
+    <fields>;    <methods>;
+}
+
+-keep public interface  com.qq.e.ads.interstitial3** {
+    <fields>;    <methods>;
+}
+
+-keep public interface  com.qq.e.ads.rewardvideo** {
+    <fields>;    <methods>;
+}
+
+-keep public interface  com.qq.e.ads.rewardvideo2** {
+    <fields>;    <methods>;
+}
+
+-keep public interface  com.qq.e.ads.banner2** {
+    <fields>;    <methods>;
+}
+
+-keep public interface  com.qq.e.comm.adevent** {
+    <fields>;    <methods>;
+}
+
+-keep public interface  com.verizon.ads.interstitialplacement** {
+    <fields>;    <methods>;
+}
+
+-keep public interface  com.verizon.ads.inlineplacement** {
+    <fields>;    <methods>;
+}
+
+-keep public interface  com.verizon.ads.vastcontroller** {
+    <fields>;    <methods>;
+}
+
+-keep public interface  com.verizon.ads.webcontroller** {
+    <fields>;    <methods>;
+}
+
+# For Vungle integration
+-keep public interface  com.vungle.warren.PlayAdCallback {
+    <fields>;    <methods>;
+}
+
+-keep public interface  com.vungle.warren.ui.contract** {
+    <fields>;    <methods>;
+}
+
+-keep public interface  com.vungle.warren.ui.view** {
+    <fields>;    <methods>;
+}
+
+# For Yandex integration
+-keep public interface  com.yandex.mobile.ads.banner** {
+    <fields>;    <methods>;
+}
+
+-keep public interface  com.yandex.mobile.ads.interstitial** {
+    <fields>;    <methods>;
+}
+
+-keep public interface  com.yandex.mobile.ads.rewarded** {
+    <fields>;    <methods>;
+}
+
+-keep public interface  com.yandex.mobile.ads.video.playback** {
+    <fields>;    <methods>;
+}
+
+# For AndroidX
+-keep class androidx.localbroadcastmanager.content.LocalBroadcastManager {
+    <fields>;    <methods>;
+}
+
+-keep class androidx.recyclerview.widget.RecyclerView {
+    <fields>;    <methods>;
+}
+
+-keep class androidx.recyclerview.widget.RecyclerView$OnScrollListener {
+    <fields>;    <methods>;
+}
+
+# For Android
+-keep class * extends android.app.Activity
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\7750b9369c23f901c16cf8b26faf640b\transformed\jetified-adquality-sdk-9.1.1\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\958bba836dc2648b5239d04dea4a1da0\transformed\jetified-ogury-ads-5.2.0\proguard.txt
+-dontnote com.ogury.ad.**
+-keep class com.ogury.ad.** { *; }
+-keepclassmembers class com.ogury.ad.** { *; }
+
+-dontwarn com.ogury.ad.R$raw
+
+-dontwarn com.ogury.ad.R$drawable
+
+-dontwarn com.ogury.ad.R$layout
+
+-dontwarn com.ogury.ad.R$string
+
+-dontwarn com.ogury.ad.R$styleable
+
+-keep class com.moat.** { *; }
+-dontwarn com.moat.**
+
+-keep class com.iab.** { *; }
+-dontwarn com.iab.**
+
+-dontwarn java.lang.invoke.**
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\958bba836dc2648b5239d04dea4a1da0\transformed\jetified-ogury-ads-5.2.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\1f2a7359255903ace252dd00086e036c\transformed\jetified-ogury-core-2.2.0\proguard.txt
+-dontnote com.ogury.core.**
+-keep class com.ogury.core.** { *; }
+-keepclassmembers class com.ogury.core.** { *; }
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\1f2a7359255903ace252dd00086e036c\transformed\jetified-ogury-core-2.2.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\e2d33e03a75001d071f8d1d4c67dd6d5\transformed\jetified-ads.networks.gam.base-3.5.1.0\proguard.txt
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\e2d33e03a75001d071f8d1d4c67dd6d5\transformed\jetified-ads.networks.gam.base-3.5.1.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\bc91886862750ae11e40028031093b24\transformed\jetified-ads.networks.gam.versions.v21_0_0-3.5.1.0\proguard.txt
+-keep class com.google.android.gms.ads.** { *; }
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\bc91886862750ae11e40028031093b24\transformed\jetified-ads.networks.gam.versions.v21_0_0-3.5.1.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\09be08d0848358e845171e149ba25140\transformed\jetified-ads.networks.gam.versions.v22_0_0-3.5.1.0\proguard.txt
+-keep class com.google.android.gms.ads.** { *; }
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\09be08d0848358e845171e149ba25140\transformed\jetified-ads.networks.gam.versions.v22_0_0-3.5.1.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\cb336b69a7f30b2d88823bf67715bae8\transformed\jetified-ads.networks.gam.versions.v23_0_0-3.5.1.0\proguard.txt
+-keep class com.google.android.gms.ads.** { *; }
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\cb336b69a7f30b2d88823bf67715bae8\transformed\jetified-ads.networks.gam.versions.v23_0_0-3.5.1.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\2f237794e5a950d3e5f34bbb5c07d87f\transformed\jetified-ads.networks.gam_dynamic.base-3.5.1.0\proguard.txt
+
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\2f237794e5a950d3e5f34bbb5c07d87f\transformed\jetified-ads.networks.gam_dynamic.base-3.5.1.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\29c0437f76a14ace4b2ad0b4bae075a4\transformed\jetified-ads.networks.gam_dynamic.versions.v21_0_0-3.5.1.0\proguard.txt
+-keep class com.google.android.gms.ads.** { *; }
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\29c0437f76a14ace4b2ad0b4bae075a4\transformed\jetified-ads.networks.gam_dynamic.versions.v21_0_0-3.5.1.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\89633ae43d6cb8ca4426f1c00e7639df\transformed\jetified-ads.networks.gam_dynamic.versions.v22_0_0-3.5.1.0\proguard.txt
+-keep class com.google.android.gms.ads.** { *; }
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\89633ae43d6cb8ca4426f1c00e7639df\transformed\jetified-ads.networks.gam_dynamic.versions.v22_0_0-3.5.1.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\fc259bc647a5b7fc0df4081f380c2dff\transformed\jetified-ads.networks.gam_dynamic.versions.v23_0_0-3.5.1.0\proguard.txt
+-keep class com.google.android.gms.ads.** { *; }
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\fc259bc647a5b7fc0df4081f380c2dff\transformed\jetified-ads.networks.gam_dynamic.versions.v23_0_0-3.5.1.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\c438bd7eb16220d245c105e3bf2d3639\transformed\jetified-pag-gecko-2.0.0.7\proguard.txt
+-keep class com.bykv.vk.openvk.preload.**{*;}
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\c438bd7eb16220d245c105e3bf2d3639\transformed\jetified-pag-gecko-2.0.0.7\proguard.txt
+# The proguard configuration file for the following section is C:\Users\daisy\.gradle\caches\8.11.1\transforms\f094c29e5d62914d9c823d7ba45ee8d8\transformed\jetified-pag-apm-2.0.0.8\proguard.txt
+# Add project specific ProGuard rules here.
+# By default, the flags in this file are appended to flags specified
+# in /Users/chenjian/Library/Android/sdk/tools/proguard/proguard-android.txt
+# You can edit the include path and order by changing the proguardFiles
+# directive in build.gradle.
+#
+# For more details, see
+#   http://developer.android.com/guide/developing/tools/proguard.html
+
+# Add any project specific keep options here:
+
+# If your project uses WebView with JS, uncomment the following
+# and specify the fully qualified class name to the JavaScript interface
+# class:
+#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
+#   public *;
+#}
+
+-keep,allowobfuscation @interface androidx.annotation.Keep
+
+-keep @androidx.annotation.Keep class *
+-keepclassmembers class * {
+    @androidx.annotation.Keep *;
+}
+
+-keep class com.apm.insight.nativecrash.NativeImpl { *; }
+# End of content from C:\Users\daisy\.gradle\caches\8.11.1\transforms\f094c29e5d62914d9c823d7ba45ee8d8\transformed\jetified-pag-apm-2.0.0.8\proguard.txt
+# The proguard configuration file for the following section is <unknown>
+
+# End of content from <unknown>

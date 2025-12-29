@@ -1,0 +1,19 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.DefaultCompany.unityPkgTestPro.launcher-mergeDebugResources-95:/values-sw360dp-v13/values-sw360dp-v13.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\daisy\\.gradle\\caches\\8.11.1\\transforms\\5e013ca5958dc018b8d05de5d4613638\\transformed\\preference-1.1.1\\res\\values-sw360dp-v13\\values-sw360dp-v13.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "71",
+                        "endOffsets": "122"
+                    }
+                }
+            ]
+        }
+    ]
+}
